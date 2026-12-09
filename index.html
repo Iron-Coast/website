@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Coast</title>
+<meta name="claude:search" content="Studio website for Iron Coast, a small Norwegian maker of software, games, trading tools for cTrader, Chrome extensions and smart home projects. Visitors browse a colourful bento grid of project tiles, read about each project and find contact details. Clean modern tech-studio look, like a product portfolio or indie developer homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE modern product studio: crisp, bright, confident, a little playful
+   IDEA a product shelf: every project is a tile showing its own working screen, like an app store feature grid
+   PICTURE bento grid of six tiles, each with a drawn mini-UI (chart, window crop, popup, home toggles, game peaks)
+   COLOUR white ground, ink #0b1220, fjord teal #00a19a lead, coral #ff5a47 accent, sky #3ab8ff and sun #ffc933 support
+   TYPE Plus Jakarta Sans 800 + Inter
+   LAYOUT laptop: title across the top, bento grid beneath filling the width; phone: title, tiles stacked two-up then one */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f17);--ink:light-dark(#0b1220,#eef2f7);--soft:light-dark(#4d5869,#a3aec0);--line:light-dark(#e4e8ee,#1f2835);--card:light-dark(#f5f7fa,#121a25);--teal:#00a19a;--coral:#ff5a47;--sky:#3ab8ff;--sun:#ffc933;
+--t1:light-dark(#063b3a,#062b2b);--t2:light-dark(#e3f4ff,#0f2433);--t3:light-dark(#ffe9e5,#2a1714);--t4:light-dark(#fff4cc,#2a2410);--t5:#0d1220;--t6:light-dark(#dcf8ef,#0d2620)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Plus Jakarta Sans",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:2px 20px;flex-wrap:wrap;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--soft);padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:28px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--teal),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:var(--soft);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(230px,auto);gap:14px;margin-top:36px}
+.tile{position:relative;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;padding:22px 22px 0;transition:transform .2s,box-shadow .2s;isolation:isolate}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(11,18,32,.45)}
+.tile h3{font-size:22px}
+.tile p{margin:6px 0 0;font-size:15px;color:inherit;opacity:.78;max-width:34ch}
+.big .art{flex:1;display:flex;align-items:flex-end}
+.tile .art{margin-top:auto;padding-top:14px;width:100%;display:block}
+.tile .art svg{display:block;width:100%;height:auto}
+.st{align-self:flex-start;margin-bottom:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#0b1220}
+.big{grid-column:span 2;grid-row:span 2}
+.wide{grid-column:span 2}
+.k1{background:var(--t1);color:#eafffb}
+.k2{background:var(--t2)}
+.k3{background:var(--t3)}
+.k4{background:var(--t4)}
+.k5{background:var(--t5);color:#eef2f7}
+.k6{background:var(--t6)}
+.k1 .st,.k5 .st{background:rgba(255,255,255,.14);color:#fff}
+.sec{border-top:1px solid var(--line)}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,72px)}
+.sec h2{font-size:clamp(30px,3.6vw,44px)}
+.dot{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;margin-bottom:16px}
+.dot svg{width:24px;height:24px}
+.sec .lede{color:var(--soft);margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--soft)}
+.card .dl{align-self:flex-start;margin-top:auto}
+.card ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.card li{display:flex;gap:10px;align-items:baseline}
+.card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none;transform:translateY(-2px)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sky) 18%,transparent);color:light-dark(#0a5f8f,#8fd4ff)}
+.tag.live{background:color-mix(in srgb,var(--teal) 18%,transparent);color:light-dark(#00706b,#6fe3da)}
+.note{font-size:14px;color:var(--soft);background:color-mix(in srgb,var(--sun) 16%,transparent);border-radius:14px;padding:12px 16px;margin:0;grid-column:1/-1}
+.contact{padding-block:clamp(24px,4vw,56px)}
+.cbox{border-radius:32px;background:linear-gradient(120deg,var(--teal),#0a7cc4);color:#fff;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center;position:relative;overflow:hidden}
+.cbox h2{font-size:clamp(32px,4.4vw,56px)}
+.cbox p{opacity:.9;max-width:50ch;margin:14px 0 0}
+.mail{font:800 clamp(22px,2.8vw,34px) "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere;letter-spacing:-.02em}
+.cbox .btn{margin-top:14px;background:#fff;color:#0b1220;border-color:#fff}
+.ring{position:absolute;right:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;border:44px solid rgba(255,255,255,.1);pointer-events:none}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:24px}
+.small{font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-row:span 1}.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.sec .wrap,.cbox{grid-template-columns:minmax(0,1fr)}nav ul{margin-left:0;order:3;width:100%}nav .btn{margin-left:auto}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.big,.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b1220"/><path d="M6 23c3-2 5-2 8 0s5 2 8 0 4-2 6-1" stroke="#3ab8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 19l1.2-9h3.6L20 19z" fill="#fff"/><path d="M13.6 10h6.8L17 6.5z" fill="#ff5a47"/></svg>Iron Coast</a>
+    <ul>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#trading">Trading</a></li>
+      <li><a href="#extensions">Extensions</a></li>
+      <li><a href="#smarthome">Smart home</a></li>
+    </ul>
+    <a class="btn main" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1>Software, games and smart tools <span>from the Norwegian coast</span></h1>
+      <div>
+        <p>Iron Coast builds small, sharp tools: Windows apps, a game, cTrader robots and indicators, Chrome extensions and a home that runs itself.</p>
+        <a class="btn" href="#software">Explore projects ↓</a>
+      </div>
+    </div>
+    <div class="chips"><span class="chip">Windows</span><span class="chip">cTrader</span><span class="chip">Chrome</span><span class="chip">Home Assistant</span><span class="chip">Made in Norway</span></div>
+    <div class="bento" id="bento"></div>
+  </div>
+</header>
+
+<main id="sections"></main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox">
+      <div>
+        <h2>Questions, bugs or ideas?</h2>
+        <p>Write about any project: a bug in Tidewise, a feature for TickerPulse or a question about a cBot. Every message gets read.</p>
+      </div>
+      <div>
+        <a class="mail" id="mail" href="mailto:ironcoastnorway@gmail.com" style="text-decoration:none;display:block">ironcoastnorway@gmail.com</a>
+        <button class="btn" id="copyBtn" type="button">Copy address</button>
+      </div>
+      <div class="ring"></div>
+    </div>
+    <p class="small" style="margin-top:14px">Sample text: project descriptions and statuses are placeholders to edit before launch.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Iron Coast · Cencon AS, Norway</span>
+    <span>Trading content is information only, not investment advice.</span>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+software:'<rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2"/><path d="M7 8h5v5H7z" fill="currentColor"/>',
+games:'<rect x="2" y="7" width="20" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10v5M4.5 12.5h5" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="11" r="1.4" fill="currentColor"/><circle cx="18.5" cy="13.8" r="1.4" fill="currentColor"/>',
+trading:'<path d="M6 3v18M12 6v13M18 2v16" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="8" width="4" height="8" fill="currentColor"/><rect x="10" y="9" width="4" height="6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="5" width="4" height="9" fill="currentColor"/>',
+tips:'<path d="M3 18l6-7 4 3 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 5h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+extensions:'<path d="M4 8h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 0 0 5v4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+smarthome:'<path d="M3 11l9-7 9 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 15a3.5 3.5 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/>'
+};
+let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const chart=()=>{let p=215,c='',v=[],x0=28,n=27,w=12.6;for(let i=0;i<n;i++){const o=p,cl=o+(r()-.6)*20,h=Math.min(o,cl)-r()*8,l=Math.max(o,cl)+r()*8;p=cl;const x=x0+i*w,up=cl<o;v.push([x+4,(o+cl)/2+6]);c+=`<line x1="${x+4}" y1="${h.toFixed(1)}" x2="${x+4}" y2="${l.toFixed(1)}" stroke="${up?'#4fe3c1':'#ff7a69'}" stroke-width="1.4"/><rect x="${x}" y="${Math.min(o,cl).toFixed(1)}" width="8" height="${Math.max(2,Math.abs(cl-o)).toFixed(1)}" rx="1.5" fill="${up?'#4fe3c1':'#ff7a69'}"/>`}
+const ln=d=>v.map((q,i)=>(i?'L':'M')+q[0]+' '+(q[1]+d).toFixed(1)).join(' ');
+return `<svg viewBox="0 0 400 300" aria-hidden="true"><rect x="10" y="10" width="380" height="300" rx="16" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/><circle cx="28" cy="28" r="4" fill="#ff7a69"/><circle cx="42" cy="28" r="4" fill="#ffc933"/><circle cx="56" cy="28" r="4" fill="#4fe3c1"/><text x="76" y="32" fill="#bdf3e8" font-size="11" font-family="Inter,Arial,sans-serif">NAS100 · m5 · VWAP</text><g><path d="${ln(-22)}" stroke="#3ab8ff" stroke-opacity=".45" fill="none" stroke-dasharray="4 4"/><path d="${ln(22)}" stroke="#3ab8ff" stroke-opacity=".45" fill="none" stroke-dasharray="4 4"/><path d="${ln(0)}" stroke="#ffc933" stroke-width="2.2" fill="none"/>${c}</g><rect x="306" y="258" width="70" height="28" rx="14" fill="#4fe3c1"/><text x="341" y="276" text-anchor="middle" fill="#063b3a" font-size="12" font-weight="700" font-family="Inter,Arial,sans-serif">BUY</text><rect x="228" y="258" width="70" height="28" rx="14" fill="none" stroke="rgba(255,255,255,.35)"/><text x="263" y="276" text-anchor="middle" fill="#eafffb" font-size="12" font-weight="700" font-family="Inter,Arial,sans-serif">SELL</text></svg>`};
+const A={
+trading:chart,
+software:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><rect x="20" y="8" width="360" height="160" rx="14" fill="#fff" stroke="#bfe3fa"/><rect x="20" y="8" width="360" height="26" rx="14" fill="#cfeafc"/><circle cx="38" cy="21" r="4" fill="#ff5a47"/><circle cx="52" cy="21" r="4" fill="#ffc933"/><circle cx="66" cy="21" r="4" fill="#00a19a"/><rect x="40" y="50" width="120" height="12" rx="6" fill="#e3eef6"/><rect x="40" y="72" width="90" height="12" rx="6" fill="#e3eef6"/><rect x="40" y="100" width="130" height="60" rx="10" fill="#e3eef6"/><rect x="190" y="50" width="170" height="110" rx="10" fill="#9fd8ff"/><path d="M190 140l45-40 30 25 30-30 65 50v15H190z" fill="#3ab8ff"/><rect x="176" y="40" width="198" height="130" fill="rgba(58,184,255,.08)" stroke="#0b1220" stroke-width="2" stroke-dasharray="7 5"/><g fill="#fff" stroke="#0b1220" stroke-width="2"><rect x="171" y="35" width="10" height="10" rx="2"/><rect x="369" y="35" width="10" height="10" rx="2"/></g><rect x="268" y="10" width="96" height="24" rx="12" fill="#0b1220"/><text x="316" y="26" text-anchor="middle" fill="#fff" font-size="11" font-weight="600" font-family="Inter,Arial,sans-serif">Copied ✓</text></svg>`,
+extensions:()=>`<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="8" y="10" width="184" height="30" rx="15" fill="#fff" stroke="#ffc9c0"/><rect x="22" y="21" width="100" height="8" rx="4" fill="#ffe0da"/><rect x="152" y="15" width="22" height="20" rx="6" fill="#ff5a47"/><path d="M158 25l3-3 3 2 4-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="60" y="48" width="132" height="110" rx="14" fill="#fff" stroke="#ffc9c0"/>${[['AAPL',.55],['NVDA',.9],['AMD',.7],['MSFT',.4]].map((t,i)=>`<text x="72" y="${74+i*22}" font-size="11" font-weight="700" fill="#0b1220" font-family="Inter,Arial,sans-serif">${t[0]}</text><rect x="114" y="${66+i*22}" width="66" height="9" rx="4.5" fill="#ffe9e5"/><rect x="114" y="${66+i*22}" width="${66*t[1]}" height="9" rx="4.5" fill="#ff5a47"/>`).join('')}</svg>`,
+smarthome:()=>`<svg viewBox="0 0 200 150" aria-hidden="true">${[['Lights',1,'#ffc933'],['Heating',1,'#ff5a47'],['Door',0,'#00a19a']].map((t,i)=>`<rect x="10" y="${12+i*44}" width="180" height="36" rx="12" fill="#fff" stroke="#f3e2a2"/><circle cx="32" cy="${30+i*44}" r="9" fill="${t[2]}"/><text x="50" y="${34+i*44}" font-size="12" font-weight="600" fill="#0b1220" font-family="Inter,Arial,sans-serif">${t[0]}</text><rect x="140" y="${21+i*44}" width="38" height="18" rx="9" fill="${t[1]?'#0b1220':'#d9dee6'}"/><circle cx="${t[1]?169:149}" cy="${30+i*44}" r="6.5" fill="#fff"/>`).join('')}</svg>`,
+games:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="300" cy="62" r="34" fill="#ff5a47"/><circle cx="300" cy="62" r="54" fill="#ff5a47" opacity=".15"/><path d="M0 150L70 80l40 30 70-75 60 55 50-35 110 95z" fill="#1d2a44"/><path d="M180 35l60 55-35 10-30-25-25 20z" fill="#2c3d5f"/><path d="M0 150l90-40 60 20 90-35 80 30 80-20v45z" fill="#2a3a5c"/><path d="M0 150l120-22 90 12 100-18 90 14v14z" fill="#3ab8ff" opacity=".5"/>${Array.from({length:22},()=>`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*60).toFixed(0)}" r="${(r()*1.3+.4).toFixed(1)}" fill="#fff" opacity=".7"/>`).join('')}</svg>`,
+tips:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><path d="M20 130H380" stroke="#9ce6cf"/><path d="M20 95H380M20 60H380" stroke="#9ce6cf" stroke-dasharray="3 5"/><path id="lp" d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30" fill="none" stroke="#00a19a" stroke-width="3" stroke-linejoin="round"/><path d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30 V130 H20Z" fill="#00a19a" opacity=".12"/><circle cx="372" cy="30" r="6" fill="#00a19a"/><circle cx="372" cy="30" r="12" fill="#00a19a" opacity=".2"/></svg>`
+};
+const S=[
+{id:'trading',t:'Trading robots for cTrader',short:'cTrader robots & indicators',lede:'cBots and indicators for the cTrader platform, written in C#.',k:'k1',sz:'big',st:'Coming soon',col:'#4fe3c1',items:[
+ {n:'Indicators',s:'Coming soon',d:'Chart tools for cTrader: VWAP with sessions and σ bands, visible range volume profile, trend strength panels and more.',f:['VWAP and anchored VWAP','Volume profile with POC and value area','Trend strength and squeeze panels']},
+ {n:'Trade panels',s:'Coming soon',d:'Side panels for manual trading: presets, position sizing, margin lock and a daily loss stop.',f:['One-click presets','Daily stop with reset','Dark and light themes']},
+ {n:'cBots',s:'Coming soon',d:'Automated strategies, each backtested over many years first. Only bots that hold up out of sample get published.',f:['Full backtest notes for each bot','Run on demo first']}
+]},
+{id:'software',t:'Software',short:'Tidewise',lede:'Small Windows programs that remove a daily annoyance.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
+ {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'A fast screenshot app for Windows. Grab the full screen, a window or a region, then save or copy in one step.',f:['Full screen, window or region','Save to folder or copy to clipboard','Lightweight, starts with Windows']}
+]},
+{id:'extensions',t:'Chrome extensions',short:'TickerPulse',lede:'Browser add-ons that put market data where you already are.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
+ {n:'TickerPulse',s:'Available · update coming',live:1,d:'A Chrome extension for stock watchers, with a momentum scan to spot names that are moving. Next version adds streaming live data.',f:['Momentum scan','Watchlist in the browser toolbar','Small caps filter','Coming: live streaming prices']}
+]},
+{id:'smarthome',t:'Smart home',short:'Home Assistant build',lede:'Building a home assistant, documented step by step.',k:'k4',sz:'',st:'Build log',col:'#e0a800',items:[
+ {n:'Home Assistant build',s:'Build log',d:'How the house runs on Home Assistant: hardware, integrations, automations and what worked or did not.',f:['Hardware and setup guides','Automations you can copy','Lessons from a real house']}
+]},
+{id:'games',t:'Games',short:'Dark Apex',lede:'Original games built from scratch.',k:'k5',sz:'wide',st:'Out now',col:'#ff5a47',items:[
+ {n:'Dark Apex',s:'Out now on itch.io',live:1,d:'The first Iron Coast game, out now on itch.io. Play alone or against a friend in two-player dual mode.',f:['Single-player','Two-player dual mode','Available on itch.io']}
+]},
+{id:'tips',t:'Market notes',short:'Market notes',lede:'What is on the watchlist in stocks and indices, and why.',k:'k6',sz:'wide',st:'Coming soon',col:'#00a19a',items:[
+ {n:'Weekly notes',s:'Coming soon',d:'Short write-ups on stocks, sectors and market trends, with the charts behind them.',f:['Ideas and screens, not personal advice','Every idea shows its reasoning']}
+],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
+];
+document.getElementById('bento').innerHTML=S.map(c=>`<a class="tile ${c.k} ${c.sz}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p><span class="art">${A[c.id]()}</span></a>`).join('');
+const order=['software','games','trading','extensions','smarthome','tips'];
+document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
+<section class="sec band" id="${c.id}"><div class="wrap">
+ <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p></div>
+ <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<a class="btn main dl" href="${p.a}">Download for Windows</a><span class="small">For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a></span>`:''}</article>`).join('')}</div>
+ ${c.note?`<p class="note">${c.note}</p>`:''}
+</div></section>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const b=document.getElementById('copyBtn');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the address'}setTimeout(()=>b.textContent='Copy address',2000)});
+}
+</script>
+</body>
+</html>
