@@ -207,7 +207,7 @@ const S=[
  {n:'cBots',s:'Coming soon',d:'Automated strategies, each backtested over many years first. Only bots that hold up out of sample get published.',f:['Full backtest notes for each bot','Run on demo first']}
 ]},
 {id:'software',t:'Software',short:'Tidewise',shot:'img/tidewise-library.jpg',slides:[['img/tidewise-library.jpg','Library: every screenshot, video and document in one place, with search'],['img/tidewise-editor.webp','Picture editor: crop, mark up, blur and redact'],['img/tidewise-pdf.jpg','PDF editor: pages, comments, stamps and e-signing'],['img/tidewise-video.jpg','Video editor: trim, cut, change speed and add voice-over']],lede:'Screenshots, video and PDFs in one Windows app.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
- {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'Screenshots, screen recording, a picture and video editor and PDF tools in one Windows app.',f:['Screenshots with markup, crop and blur','Screen recording with computer sound and mic','Video editor with voice-over','Open, edit, sign and protect PDFs','Make PDFs, presentations and slideshow videos']}
+ {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'Screenshots, screen recording, a picture and video editor and PDF tools in one Windows app.',f:['Screenshots with markup, crop and blur','Screen recording with computer sound and mic','Video editor with voice-over','Open, edit, sign and protect PDFs','Make PDFs, presentations and slideshow videos','OCR: find and copy text inside pictures and PDFs','Redact: hide private details before you share','Combine: merge pictures and PDFs into one file']}
 ]},
 {id:'extensions',t:'Chrome extensions',short:'TickerPulse',shot:'img/tickerpulse.jpg',g:['img/tickerpulse.jpg','img/saferefresh-promo.jpg','img/saferefresh-popup.jpg','img/autofill-promo.jpg','img/autofill-popup.jpg'],lede:'TickerPulse for stock watchers, Safe Auto Refresh for busy tabs and Manual Autofill Pro for forms.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
  {n:'TickerPulse',s:'Available · update coming',live:1,a:'https://chromewebstore.google.com/detail/tickerpulse/gkmjemccbpepgajfdlpmnckeahleldid',al:'Add to Chrome',an:'Free in the Chrome Web Store · Pro upgrade inside',d:'Stock charts, a momentum scan and market news in a panel beside your browser. Next version adds streaming live data.',f:['Candlestick charts with your own watchlist','Momentum scan, screener and top movers','News, earnings, insider trades and holders','Connect your own data API','Coming: live streaming prices']},
@@ -239,6 +239,13 @@ car.querySelector('.prev').addEventListener('click',()=>go(cur()-1));
 car.querySelector('.next').addEventListener('click',()=>go(cur()+1));
 d.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+let hold=false,tm=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{if(!hold&&!document.hidden)go(cur()+1)};
+const start=()=>{if(!rm&&!tm)tm=setInterval(tick,3000)};
+['mouseenter','focusin','touchstart'].forEach(ev=>car.addEventListener(ev,()=>{hold=true},{passive:true}));
+['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>{hold=false}));
+car.addEventListener('touchend',()=>setTimeout(()=>{hold=false},4000),{passive:true});
+start();
 t.addEventListener('scroll',()=>{const c=cur();d.forEach((b,i)=>i===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))},{passive:true});}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const b=document.getElementById('copyBtn');
