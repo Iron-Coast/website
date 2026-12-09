@@ -52,6 +52,17 @@ nav ul a:hover{color:var(--ink)}
 .big .art{flex:1;display:flex;align-items:flex-end}
 .tile .art{margin-top:auto;padding-top:14px;width:100%;display:block}
 .tile .art svg{display:block;width:100%;height:auto}
+.tile.photo{color:#fff;padding-bottom:22px;min-height:260px}
+.tile.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.tile.photo:hover .bg{transform:scale(1.04)}
+.tile.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,15,.78) 0%,rgba(5,8,15,.25) 45%,rgba(5,8,15,0) 70%)}
+.tile.photo .st{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(4px)}
+.shot{display:block;width:min(78%,300px);margin:0 auto;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px -10px rgba(0,0,0,.45);height:190px;object-fit:cover;object-position:top}
+.shot.wide{width:92%;max-width:none;height:200px;object-position:left top}
+.gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
+.gal .hero-shot{grid-column:1/-1;aspect-ratio:21/9}
+.gal .natural{aspect-ratio:auto;max-width:1000px;justify-self:center;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
 .st{align-self:flex-start;margin-bottom:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#0b1220}
 .big{grid-column:span 2;grid-row:span 2}
 .wide{grid-column:span 2}
@@ -178,29 +189,29 @@ const S=[
  {n:'Trade panels',s:'Coming soon',d:'Side panels for manual trading: presets, position sizing, margin lock and a daily loss stop.',f:['One-click presets','Daily stop with reset','Dark and light themes']},
  {n:'cBots',s:'Coming soon',d:'Automated strategies, each backtested over many years first. Only bots that hold up out of sample get published.',f:['Full backtest notes for each bot','Run on demo first']}
 ]},
-{id:'software',t:'Software',short:'Tidewise',lede:'Small Windows programs that remove a daily annoyance.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
- {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'A fast screenshot app for Windows. Grab the full screen, a window or a region, then save or copy in one step.',f:['Full screen, window or region','Save to folder or copy to clipboard','Lightweight, starts with Windows']}
+{id:'software',t:'Software',short:'Tidewise',shot:'img/tidewise-pdf.jpg',g:['img/tidewise-pdf.jpg'],lede:'Screenshots, video and PDFs in one Windows app.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
+ {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'Screenshots, screen recording, a picture and video editor and PDF tools in one Windows app.',f:['Screenshots with markup, crop and blur','Screen recording with computer sound and mic','Video editor with voice-over','Open, edit, sign and protect PDFs','Make PDFs, presentations and slideshow videos']}
 ]},
-{id:'extensions',t:'Chrome extensions',short:'TickerPulse',lede:'Browser add-ons that put market data where you already are.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
+{id:'extensions',t:'Chrome extensions',short:'TickerPulse',shot:'img/tickerpulse.jpg',lede:'Browser add-ons that put market data where you already are.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
  {n:'TickerPulse',s:'Available · update coming',live:1,d:'A Chrome extension for stock watchers, with a momentum scan to spot names that are moving. Next version adds streaming live data.',f:['Momentum scan','Watchlist in the browser toolbar','Small caps filter','Coming: live streaming prices']}
 ]},
 {id:'smarthome',t:'Smart home',short:'Home Assistant build',lede:'Building a home assistant, documented step by step.',k:'k4',sz:'',st:'Build log',col:'#e0a800',items:[
  {n:'Home Assistant build',s:'Build log',d:'How the house runs on Home Assistant: hardware, integrations, automations and what worked or did not.',f:['Hardware and setup guides','Automations you can copy','Lessons from a real house']}
 ]},
-{id:'games',t:'Games',short:'Dark Apex',lede:'Original games built from scratch.',k:'k5',sz:'wide',st:'Out now',col:'#ff5a47',items:[
- {n:'Dark Apex',s:'Out now on itch.io',live:1,d:'The first Iron Coast game, out now on itch.io. Play alone or against a friend in two-player dual mode.',f:['Single-player','Two-player dual mode','Available on itch.io']}
+{id:'games',t:'Games',short:'Dark Apex',lede:'Fast motorcycle racing. Out now on itch.io.',k:'k5',sz:'wide',img:'img/darkapex-tunnel.jpg',g:['img/darkapex-title.jpg','img/darkapex-coast.jpg','img/darkapex-city.jpg','img/darkapex-forest.jpg','img/darkapex-glacier.jpg'],st:'Out now',col:'#ff5a47',items:[
+ {n:'Dark Apex',s:'Out now on itch.io',live:1,a:'https://ironfjordnorway.itch.io/dark-apex',al:'Get it on itch.io',an:'$3.99 · For Windows',d:'Fast motorcycle racing. Qualify, upgrade your bike and fight your way to the Final. Race alone or against a friend in two-player dual mode.',f:['Qualifying rounds and a Final','Bike upgrades','Two-player dual mode']}
 ]},
 {id:'tips',t:'Market notes',short:'Market notes',lede:'What is on the watchlist in stocks and indices, and why.',k:'k6',sz:'wide',st:'Coming soon',col:'#00a19a',items:[
  {n:'Weekly notes',s:'Coming soon',d:'Short write-ups on stocks, sectors and market trends, with the charts behind them.',f:['Ideas and screens, not personal advice','Every idea shows its reasoning']}
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
-document.getElementById('bento').innerHTML=S.map(c=>`<a class="tile ${c.k} ${c.sz}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p><span class="art">${A[c.id]()}</span></a>`).join('');
+document.getElementById('bento').innerHTML=S.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
 const order=['software','games','trading','extensions','smarthome','tips'];
 document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
 <section class="sec band" id="${c.id}"><div class="wrap">
  <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p></div>
- <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<a class="btn main dl" href="${p.a}">Download for Windows</a><span class="small">For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a></span>`:''}</article>`).join('')}</div>
- ${c.note?`<p class="note">${c.note}</p>`:''}
+ <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<a class="btn main dl" href="${p.a}">${p.al||'Download for Windows'}</a><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}</article>`).join('')}</div>
+ ${c.note?`<p class="note">${c.note}</p>`:''}${c.g?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
 </div></section>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 const b=document.getElementById('copyBtn');
