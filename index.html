@@ -62,6 +62,7 @@ nav ul a:hover{color:var(--ink)}
 .gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
 .gal .hero-shot{grid-column:1/-1;aspect-ratio:21/9}
+.gal img[src*=bikes]{object-fit:contain;background:#fff}
 .gal .natural{aspect-ratio:auto;max-width:1000px;justify-self:center;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
 .st{align-self:flex-start;margin-bottom:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#0b1220}
 .big{grid-column:span 2;grid-row:span 2}
@@ -198,7 +199,7 @@ const S=[
 {id:'smarthome',t:'Smart home',short:'Home Assistant build',lede:'Building a home assistant, documented step by step.',k:'k4',sz:'',st:'Build log',col:'#e0a800',items:[
  {n:'Home Assistant build',s:'Build log',d:'How the house runs on Home Assistant: hardware, integrations, automations and what worked or did not.',f:['Hardware and setup guides','Automations you can copy','Lessons from a real house']}
 ]},
-{id:'games',t:'Games',short:'Dark Apex',lede:'Fast motorcycle racing. Out now on itch.io.',k:'k5',sz:'wide',img:'img/darkapex-tunnel.jpg',g:['img/darkapex-title.jpg','img/darkapex-coast.jpg','img/darkapex-city.jpg','img/darkapex-forest.jpg','img/darkapex-glacier.jpg'],st:'Out now',col:'#ff5a47',items:[
+{id:'games',t:'Games',short:'Dark Apex',lede:'Fast motorcycle racing. Out now on itch.io.',k:'k5',sz:'wide',img:'img/darkapex-tunnel.jpg',g:['img/da-race.webp','img/da-dual.webp','img/da-tunnel.webp','img/da-bikes1.webp','img/da-bikes2.webp'],st:'Out now',col:'#ff5a47',items:[
  {n:'Dark Apex',s:'Out now on itch.io',live:1,a:'https://ironfjordnorway.itch.io/dark-apex',al:'Get it on itch.io',an:'$3.99 · For Windows',d:'Fast motorcycle racing. Qualify, upgrade your bike and fight your way to the Final. Race alone or against a friend in two-player dual mode.',f:['Qualifying rounds and a Final','Bike upgrades','Two-player dual mode']}
 ]},
 {id:'tips',t:'Market notes',short:'Market notes',lede:'What is on the watchlist in stocks and indices, and why.',k:'k6',sz:'wide',st:'Coming soon',col:'#00a19a',items:[
