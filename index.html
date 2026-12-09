@@ -24,7 +24,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .band{padding-block:clamp(40px,6vw,88px)}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -58,6 +58,8 @@ nav ul a:hover{color:var(--ink)}
 .tile.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,8,15,.78) 0%,rgba(5,8,15,.25) 45%,rgba(5,8,15,0) 70%)}
 .tile.photo .st{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(4px)}
 .shot{display:block;width:min(78%,300px);margin:0 auto;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px -10px rgba(0,0,0,.45);height:190px;object-fit:cover;object-position:top}
+.big .art{flex:1;display:flex;padding-bottom:22px}
+.big .shot{width:100%;max-width:none;height:auto;min-height:260px;flex:1;align-self:stretch;border-radius:14px;margin:0;object-fit:cover;object-position:center;box-shadow:0 14px 34px -18px rgba(0,0,0,.45)}
 .shot.wide{width:92%;max-width:none;height:200px;object-position:left top}
 .car{grid-column:1/-1;outline:none}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none;border-radius:18px}
@@ -90,13 +92,13 @@ nav ul a:hover{color:var(--ink)}
 .st{align-self:flex-start;margin-bottom:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#0b1220}
 .big{grid-column:span 2;grid-row:span 2}
 .wide{grid-column:span 2}
-.k1{background:var(--t1);color:#eafffb}
+.k1{background:light-dark(#eef3f8,#121a25)}
 .k2{background:var(--t2)}
 .k3{background:var(--t3)}
 .k4{background:var(--t4)}
 .k5{background:var(--t5);color:#eef2f7}
 .k6{background:var(--t6)}
-.k1 .st,.k5 .st{background:rgba(255,255,255,.14);color:#fff}
+.k5 .st{background:rgba(255,255,255,.14);color:#fff}
 .sec{border-top:1px solid var(--line)}
 .sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,72px)}
 .sec h2{font-size:clamp(30px,3.6vw,44px)}
@@ -222,7 +224,7 @@ games:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="300" cy="62
 tips:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><path d="M20 130H380" stroke="#9ce6cf"/><path d="M20 95H380M20 60H380" stroke="#9ce6cf" stroke-dasharray="3 5"/><path id="lp" d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30" fill="none" stroke="#00a19a" stroke-width="3" stroke-linejoin="round"/><path d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30 V130 H20Z" fill="#00a19a" opacity=".12"/><circle cx="372" cy="30" r="6" fill="#00a19a"/><circle cx="372" cy="30" r="12" fill="#00a19a" opacity=".2"/></svg>`
 };
 const S=[
-{id:'trading',t:'Trading robots for cTrader',short:'cTrader robots & indicators',lede:'cBots and indicators for the cTrader platform, written in C#.',k:'k1',sz:'big',st:'Coming soon',col:'#4fe3c1',items:[
+{id:'trading',t:'Trading robots for cTrader',short:'cTrader robots & indicators',lede:'cBots and indicators for the cTrader platform, written in C#.',k:'k1',sz:'big',shot:'img/ctrader-chart.jpg',g:['img/ctrader-chart.jpg'],st:'Coming soon',col:'#4fe3c1',items:[
  {n:'Indicators',s:'Coming soon',d:'Chart tools for cTrader: VWAP with sessions and σ bands, visible range volume profile, trend strength panels and more.',f:['VWAP and anchored VWAP','Volume profile with POC and value area','Trend strength and squeeze panels']},
  {n:'Trade panels',s:'Coming soon',d:'Side panels for manual trading: presets, position sizing, margin lock and a daily loss stop.',f:['One-click presets','Daily stop with reset','Dark and light themes']},
  {n:'cBots',s:'Coming soon',d:'Automated strategies, each backtested over many years first. Only bots that hold up out of sample get published.',f:['Full backtest notes for each bot','Run on demo first']}
