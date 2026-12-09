@@ -251,7 +251,8 @@ const S=[
  {n:'Weekly notes',s:'Coming soon',d:'Short write-ups on stocks, sectors and market trends, with the charts behind them.',f:['Ideas and screens, not personal advice','Every idea shows its reasoning']}
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
-document.getElementById('bento').innerHTML=S.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
+const B=S.slice();{const g=B.findIndex(c=>c.id==='games'),t=B.findIndex(c=>c.id==='tips');[B[g],B[t]]=[B[t],B[g]]}
+document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
 const order=['software','games','trading','extensions','smarthome','tips'];
 const pickHtml=c=>{const L=c.slides||(c.id==='games'&&c.g?c.g.map(u=>[u,'']):null);if(!L)return '';
 return `<div class="pick" aria-label="${c.short} pictures"><img class="pbig" src="${L[0][0]}" alt="${L[0][1]||c.short+' picture 1'}"><p class="cap">${L[0][1]}</p><div class="thumbs">${L.map((x,i)=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${x[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>`};
