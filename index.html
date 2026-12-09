@@ -108,6 +108,19 @@ nav ul a:hover{color:var(--ink)}
 .card h3{font-size:21px}
 .card p{margin:0;color:var(--soft)}
 .card .dl{align-self:flex-start;margin-top:auto}
+.act{display:flex;align-items:center;gap:12px;margin-top:auto;flex-wrap:wrap}
+.pthumb{position:relative;width:72px;height:46px;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--card)}
+.pthumb:hover{border-color:var(--teal)}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pthumb span{position:absolute;right:3px;bottom:3px;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:6px;background:rgba(5,8,15,.8);color:#fff}
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);width:100%;color:#fff}
+#lb::backdrop{background:rgba(5,8,15,.88)}
+#lb .frame{position:relative;display:grid;gap:12px;justify-items:center}
+#lb img{max-width:100%;max-height:78vh;border-radius:14px;display:block;background:#fff}
+#lb .bar{display:flex;align-items:center;gap:14px;font-size:15px}
+#lb .bar button,#lb .x{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+#lb .x{position:absolute;top:-6px;right:0}
+#lb .bar button:disabled{opacity:.3;cursor:default}
 .card ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
 .card li{display:flex;gap:10px;align-items:baseline}
 .card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none;transform:translateY(-2px)}
@@ -184,6 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
     <span>Trading content is information only, not investment advice.</span>
   </div>
 </footer>
+<dialog id="lb" aria-label="Pictures"><div class="frame"><button type="button" class="x" aria-label="Close">×</button><img id="lbImg" alt=""><div class="bar"><button type="button" id="lbPrev" aria-label="Previous picture">‹</button><span id="lbTxt"></span><button type="button" id="lbNext" aria-label="Next picture">›</button></div></div></dialog>
 
 <script>
 {
@@ -216,10 +230,10 @@ const S=[
 {id:'software',t:'Software',short:'Tidewise',shot:'img/tidewise-library.jpg',slides:[['img/tidewise-library.jpg','Library: every screenshot, video and document in one place, with search'],['img/tidewise-editor.webp','Picture editor: crop, mark up, blur and redact'],['img/tidewise-pdf.jpg','PDF editor: pages, comments, stamps and e-signing'],['img/tidewise-video.jpg','Video editor: trim, cut, change speed and add voice-over']],lede:'Screenshots, video and PDFs in one Windows app.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
  {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'Screenshots, screen recording, a picture and video editor and PDF tools in one Windows app.',f:['Screenshots with markup, crop and blur','Screen recording with computer sound and mic','Video editor with voice-over','Open, edit, sign and protect PDFs','Make PDFs, presentations and slideshow videos','OCR: find and copy text inside pictures and PDFs','Redact: hide private details before you share','Combine: merge pictures and PDFs into one file']}
 ]},
-{id:'extensions',t:'Chrome extensions',short:'TickerPulse',shot:'img/tickerpulse.jpg',g:['img/tickerpulse.jpg','img/saferefresh-promo.jpg','img/saferefresh-popup.jpg','img/autofill-promo.jpg','img/autofill-popup.jpg'],lede:'TickerPulse for stock watchers, Safe Auto Refresh for busy tabs and Manual Autofill Pro for forms.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
- {n:'TickerPulse',s:'Available · update coming',live:1,a:'https://chromewebstore.google.com/detail/tickerpulse/gkmjemccbpepgajfdlpmnckeahleldid',al:'Add to Chrome',an:'Free in the Chrome Web Store · Pro upgrade inside',d:'Stock charts, a momentum scan and market news in a panel beside your browser. Next version adds streaming live data.',f:['Candlestick charts with your own watchlist','Momentum scan, screener and top movers','News, earnings, insider trades and holders','Connect your own data API','Coming: live streaming prices']},
- {n:'Safe Auto Refresh',s:'Available',live:1,a:'https://chromewebstore.google.com/detail/safe-auto-refresh/aglfnlegclagdhcanapblcmahfhpmjha',al:'Add to Chrome',an:'Free in the Chrome Web Store · Premium upgrade',d:'Keeps your pages fresh automatically. Set a refresh timer for each tab, and pause or stop them one by one or all at once.',f:['Own refresh interval per tab','Pause or stop one tab or all tabs','List of every tab that is refreshing','Runs locally, no data leaves your browser']},
- {n:'Manual Autofill Pro',s:'Available',live:1,a:'https://chromewebstore.google.com/detail/manual-autofill-pro/jmmofmdcbkehinhkcjpplifadnedhllj',al:'Add to Chrome',an:'Free in the Chrome Web Store · Pro upgrade',d:'Fills in checkout forms, sign-ups and trading order forms for you, from profiles you control.',f:['Fill the whole page with Alt+A','Pick & Fill for stubborn fields','Unlimited profiles and trading presets','Import details from the current page','100% local, zero telemetry, side panel ready']}
+{id:'extensions',t:'Chrome extensions',short:'TickerPulse',shot:'img/tickerpulse.jpg',lede:'TickerPulse for stock watchers, Safe Auto Refresh for busy tabs and Manual Autofill Pro for forms.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
+ {n:'TickerPulse',pics:['img/tickerpulse.jpg'],s:'Available · update coming',live:1,a:'https://chromewebstore.google.com/detail/tickerpulse/gkmjemccbpepgajfdlpmnckeahleldid',al:'Add to Chrome',an:'Free in the Chrome Web Store · Pro upgrade inside',d:'Stock charts, a momentum scan and market news in a panel beside your browser. Next version adds streaming live data.',f:['Candlestick charts with your own watchlist','Momentum scan, screener and top movers','News, earnings, insider trades and holders','Connect your own data API','Coming: live streaming prices']},
+ {n:'Safe Auto Refresh',pics:['img/saferefresh-promo.jpg','img/saferefresh-popup.jpg'],s:'Available',live:1,a:'https://chromewebstore.google.com/detail/safe-auto-refresh/aglfnlegclagdhcanapblcmahfhpmjha',al:'Add to Chrome',an:'Free in the Chrome Web Store · Premium upgrade',d:'Keeps your pages fresh automatically. Set a refresh timer for each tab, and pause or stop them one by one or all at once.',f:['Own refresh interval per tab','Pause or stop one tab or all tabs','List of every tab that is refreshing','Runs locally, no data leaves your browser']},
+ {n:'Manual Autofill Pro',pics:['img/autofill-promo.jpg','img/autofill-popup.jpg'],s:'Available',live:1,a:'https://chromewebstore.google.com/detail/manual-autofill-pro/jmmofmdcbkehinhkcjpplifadnedhllj',al:'Add to Chrome',an:'Free in the Chrome Web Store · Pro upgrade',d:'Fills in checkout forms, sign-ups and trading order forms for you, from profiles you control.',f:['Fill the whole page with Alt+A','Pick & Fill for stubborn fields','Unlimited profiles and trading presets','Import details from the current page','100% local, zero telemetry, side panel ready']}
 ]},
 {id:'smarthome',t:'Smart home',short:'Home Assistant build',lede:'Building a home assistant, documented step by step.',k:'k4',sz:'',st:'Build log',col:'#e0a800',items:[
  {n:'Home Assistant build',s:'Build log',d:'How the house runs on Home Assistant: hardware, integrations, automations and what worked or did not.',f:['Hardware and setup guides','Automations you can copy','Lessons from a real house']}
@@ -236,7 +250,7 @@ const order=['software','games','trading','extensions','smarthome','tips'];
 document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
 <section class="sec band" id="${c.id}"><div class="wrap">
  <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p></div>
- <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<a class="btn main dl" href="${p.a}">${p.al||'Download for Windows'}</a><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}</article>`).join('')}</div>
+ <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<div class="act"><a class="btn main" href="${p.a}">${p.al||'Download for Windows'}</a>${p.pics?`<button type="button" class="pthumb" data-name="${p.n}" data-pics="${p.pics.join('|')}" aria-label="See pictures of ${p.n}"><img src="${p.pics[0]}" alt=""><span>${p.pics.length}</span></button>`:''}</div><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}</article>`).join('')}</div>
  ${c.note?`<p class="note">${c.note}</p>`:''}${c.slides?`<div class="car" tabindex="0" aria-label="${c.short} screenshots"><div class="track">${c.slides.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><div class="cnav"><button type="button" class="cbtn prev" aria-label="Previous">‹</button><div class="dots">${c.slides.map((x,i)=>`<button type="button" aria-label="Slide ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div><button type="button" class="cbtn next" aria-label="Next">›</button></div></div>`:''}${c.g&&c.id==='games'?`<div class="pick"><img class="big" src="${c.g[0]}" alt="Dark Apex screenshot"><div class="thumbs">${c.g.map((u,i)=>`<button type="button" data-src="${u}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}${c.g&&c.id!=='games'?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
 </div></section>`).join('');
 for(const car of document.querySelectorAll('.car')){const t=car.querySelector('.track'),f=[...t.children],d=[...car.querySelectorAll('.dots button')];
@@ -255,6 +269,14 @@ car.addEventListener('touchend',()=>setTimeout(()=>{hold=false},4000),{passive:t
 start();
 t.addEventListener('scroll',()=>{const c=cur();d.forEach((b,i)=>i===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))},{passive:true});}
 for(const pk of document.querySelectorAll('.pick')){const big=pk.querySelector('.big');pk.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{big.src=b.dataset.src;pk.querySelectorAll('.thumbs button').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true')}))}
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbTxt=document.getElementById('lbTxt'),lbP=document.getElementById('lbPrev'),lbN=document.getElementById('lbNext');let lbList=[],lbI=0,lbName='';
+const lbShow=()=>{lbImg.src=lbList[lbI];lbImg.alt=lbName+' picture '+(lbI+1);lbTxt.textContent=lbName+' · '+(lbI+1)+' / '+lbList.length;lbP.disabled=lbN.disabled=lbList.length<2};
+const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
+document.querySelectorAll('.pthumb').forEach(b=>b.addEventListener('click',()=>{lbList=b.dataset.pics.split('|');lbName=b.dataset.name;lbI=0;lbShow();try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+lbP.addEventListener('click',()=>lbGo(-1));lbN.addEventListener('click',()=>lbGo(1));
+lb.querySelector('.x').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='ArrowRight')lbGo(1)});
 document.getElementById('yr').textContent=new Date().getFullYear();
 const b=document.getElementById('copyBtn');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the address'}setTimeout(()=>b.textContent='Copy address',2000)});
