@@ -59,6 +59,20 @@ nav ul a:hover{color:var(--ink)}
 .tile.photo .st{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(4px)}
 .shot{display:block;width:min(78%,300px);margin:0 auto;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px -10px rgba(0,0,0,.45);height:190px;object-fit:cover;object-position:top}
 .shot.wide{width:92%;max-width:none;height:200px;object-position:left top}
+.car{grid-column:1/-1;outline:none}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none;border-radius:18px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center}
+.track img{width:100%;max-width:1040px;display:block;margin:0 auto;border-radius:16px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.track figcaption{text-align:center;color:var(--soft);font-size:15px;margin-top:12px}
+.cnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.cbtn:hover{border-color:var(--teal)}
+.dots{display:flex;gap:4px}
+.dots button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.dots button::after{content:"";position:absolute;left:8px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots button[aria-current]::after{background:var(--teal);width:22px;left:3px;border-radius:5px}
+.car:focus-visible .track{outline:3px solid var(--coral);outline-offset:3px}
 .gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
 .gal .hero-shot{grid-column:1/-1;aspect-ratio:21/9}
@@ -190,7 +204,7 @@ const S=[
  {n:'Trade panels',s:'Coming soon',d:'Side panels for manual trading: presets, position sizing, margin lock and a daily loss stop.',f:['One-click presets','Daily stop with reset','Dark and light themes']},
  {n:'cBots',s:'Coming soon',d:'Automated strategies, each backtested over many years first. Only bots that hold up out of sample get published.',f:['Full backtest notes for each bot','Run on demo first']}
 ]},
-{id:'software',t:'Software',short:'Tidewise',shot:'img/tidewise-pdf.jpg',g:['img/tidewise-pdf.jpg'],lede:'Screenshots, video and PDFs in one Windows app.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
+{id:'software',t:'Software',short:'Tidewise',shot:'img/tidewise-library.jpg',slides:[['img/tidewise-library.jpg','Library: every screenshot, video and document in one place, with search'],['img/tidewise-editor.webp','Picture editor: crop, mark up, blur and redact'],['img/tidewise-pdf.jpg','PDF editor: pages, comments, stamps and e-signing'],['img/tidewise-video.jpg','Video editor: trim, cut, change speed and add voice-over']],lede:'Screenshots, video and PDFs in one Windows app.',k:'k2',sz:'wide',st:'Available',col:'#3ab8ff',items:[
  {n:'Tidewise',s:'Available',live:1,a:'https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe',d:'Screenshots, screen recording, a picture and video editor and PDF tools in one Windows app.',f:['Screenshots with markup, crop and blur','Screen recording with computer sound and mic','Video editor with voice-over','Open, edit, sign and protect PDFs','Make PDFs, presentations and slideshow videos']}
 ]},
 {id:'extensions',t:'Chrome extensions',short:'TickerPulse',shot:'img/tickerpulse.jpg',lede:'Browser add-ons that put market data where you already are.',k:'k3',sz:'',st:'Update coming',col:'#ff5a47',items:[
@@ -212,8 +226,16 @@ document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)
 <section class="sec band" id="${c.id}"><div class="wrap">
  <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p></div>
  <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<a class="btn main dl" href="${p.a}">${p.al||'Download for Windows'}</a><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}</article>`).join('')}</div>
- ${c.note?`<p class="note">${c.note}</p>`:''}${c.g?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
+ ${c.note?`<p class="note">${c.note}</p>`:''}${c.slides?`<div class="car" tabindex="0" aria-label="${c.short} screenshots"><div class="track">${c.slides.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><div class="cnav"><button type="button" class="cbtn prev" aria-label="Previous">‹</button><div class="dots">${c.slides.map((x,i)=>`<button type="button" aria-label="Slide ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div><button type="button" class="cbtn next" aria-label="Next">›</button></div></div>`:''}${c.g?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
 </div></section>`).join('');
+for(const car of document.querySelectorAll('.car')){const t=car.querySelector('.track'),f=[...t.children],d=[...car.querySelectorAll('.dots button')];
+const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
+const go=i=>{i=(i+f.length)%f.length;t.scrollTo({left:i*t.clientWidth})};
+car.querySelector('.prev').addEventListener('click',()=>go(cur()-1));
+car.querySelector('.next').addEventListener('click',()=>go(cur()+1));
+d.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+t.addEventListener('scroll',()=>{const c=cur();d.forEach((b,i)=>i===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))},{passive:true});}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const b=document.getElementById('copyBtn');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the address'}setTimeout(()=>b.textContent='Copy address',2000)});
