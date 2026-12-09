@@ -73,6 +73,13 @@ nav ul a:hover{color:var(--ink)}
 .dots button::after{content:"";position:absolute;left:8px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--line)}
 .dots button[aria-current]::after{background:var(--teal);width:22px;left:3px;border-radius:5px}
 .car:focus-visible .track{outline:3px solid var(--coral);outline-offset:3px}
+.pick{grid-column:1/-1;display:grid;gap:12px}
+.pick .big{width:100%;aspect-ratio:16/9;object-fit:contain;background:#05080f;border-radius:18px;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.thumbs button{padding:0;border:3px solid transparent;border-radius:14px;background:none;cursor:pointer;overflow:hidden;opacity:.7;transition:opacity .2s,border-color .2s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-pressed]{border-color:var(--teal);opacity:1}
+.thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
 .gal .hero-shot{grid-column:1/-1;aspect-ratio:21/9}
@@ -230,7 +237,7 @@ document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)
 <section class="sec band" id="${c.id}"><div class="wrap">
  <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p></div>
  <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<a class="btn main dl" href="${p.a}">${p.al||'Download for Windows'}</a><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}</article>`).join('')}</div>
- ${c.note?`<p class="note">${c.note}</p>`:''}${c.slides?`<div class="car" tabindex="0" aria-label="${c.short} screenshots"><div class="track">${c.slides.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><div class="cnav"><button type="button" class="cbtn prev" aria-label="Previous">‹</button><div class="dots">${c.slides.map((x,i)=>`<button type="button" aria-label="Slide ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div><button type="button" class="cbtn next" aria-label="Next">›</button></div></div>`:''}${c.g?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
+ ${c.note?`<p class="note">${c.note}</p>`:''}${c.slides?`<div class="car" tabindex="0" aria-label="${c.short} screenshots"><div class="track">${c.slides.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><div class="cnav"><button type="button" class="cbtn prev" aria-label="Previous">‹</button><div class="dots">${c.slides.map((x,i)=>`<button type="button" aria-label="Slide ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div><button type="button" class="cbtn next" aria-label="Next">›</button></div></div>`:''}${c.g&&c.id==='games'?`<div class="pick"><img class="big" src="${c.g[0]}" alt="Dark Apex screenshot"><div class="thumbs">${c.g.map((u,i)=>`<button type="button" data-src="${u}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}${c.g&&c.id!=='games'?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
 </div></section>`).join('');
 for(const car of document.querySelectorAll('.car')){const t=car.querySelector('.track'),f=[...t.children],d=[...car.querySelectorAll('.dots button')];
 const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
@@ -247,6 +254,7 @@ const start=()=>{if(!rm&&!tm)tm=setInterval(tick,10000)};
 car.addEventListener('touchend',()=>setTimeout(()=>{hold=false},4000),{passive:true});
 start();
 t.addEventListener('scroll',()=>{const c=cur();d.forEach((b,i)=>i===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))},{passive:true});}
+for(const pk of document.querySelectorAll('.pick')){const big=pk.querySelector('.big');pk.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{big.src=b.dataset.src;pk.querySelectorAll('.thumbs button').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true')}))}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const b=document.getElementById('copyBtn');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the address'}setTimeout(()=>b.textContent='Copy address',2000)});
