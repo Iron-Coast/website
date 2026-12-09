@@ -75,8 +75,10 @@ nav ul a:hover{color:var(--ink)}
 .dots button::after{content:"";position:absolute;left:8px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--line)}
 .dots button[aria-current]::after{background:var(--teal);width:22px;left:3px;border-radius:5px}
 .car:focus-visible .track{outline:3px solid var(--coral);outline-offset:3px}
-.pick{grid-column:1/-1;display:grid;gap:12px}
-.pick .big{width:100%;aspect-ratio:16/9;object-fit:contain;background:#05080f;border-radius:18px;display:block}
+.pick{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:min(1100px,calc(66vh*16/9));justify-self:center}
+.pick .cap{text-align:center;color:var(--soft);font-size:15px;margin:0}
+.pick .cap:empty{display:none}
+.pick .pbig{width:100%;aspect-ratio:16/9;object-fit:contain;background:#05080f;border-radius:18px;display:block}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .thumbs button{padding:0;border:3px solid transparent;border-radius:14px;background:none;cursor:pointer;overflow:hidden;opacity:.7;transition:opacity .2s,border-color .2s}
 .thumbs button:hover{opacity:1}
@@ -249,28 +251,21 @@ const S=[
 ];
 document.getElementById('bento').innerHTML=S.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
 const order=['software','games','trading','extensions','smarthome','tips'];
+const pickHtml=c=>{const L=c.slides||(c.id==='games'&&c.g?c.g.map(u=>[u,'']):null);if(!L)return '';
+return `<div class="pick" aria-label="${c.short} pictures"><img class="pbig" src="${L[0][0]}" alt="${L[0][1]||c.short+' picture 1'}"><p class="cap">${L[0][1]}</p><div class="thumbs">${L.map((x,i)=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${x[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>`};
 document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
 <section class="sec band" id="${c.id}"><div class="wrap">
  <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p></div>
  <div class="cards">${c.items.map(p=>`<article class="card"><span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<div class="act"><a class="btn main" href="${p.a}">${p.al||'Download for Windows'}</a>${p.pics?`<button type="button" class="pthumb" data-name="${p.n}" data-pics="${p.pics.join('|')}" aria-label="See pictures of ${p.n}"><img src="${p.pics[0]}" alt=""><span>${p.pics.length}</span></button>`:''}</div><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}</article>`).join('')}</div>
- ${c.note?`<p class="note">${c.note}</p>`:''}${c.slides?`<div class="car" tabindex="0" aria-label="${c.short} screenshots"><div class="track">${c.slides.map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><div class="cnav"><button type="button" class="cbtn prev" aria-label="Previous">‹</button><div class="dots">${c.slides.map((x,i)=>`<button type="button" aria-label="Slide ${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div><button type="button" class="cbtn next" aria-label="Next">›</button></div></div>`:''}${c.g&&c.id==='games'?`<div class="pick"><img class="big" src="${c.g[0]}" alt="Dark Apex screenshot"><div class="thumbs">${c.g.map((u,i)=>`<button type="button" data-src="${u}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}${c.g&&c.id!=='games'?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
+ ${c.note?`<p class="note">${c.note}</p>`:''}${pickHtml(c)}${c.g&&c.id!=='games'?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
 </div></section>`).join('');
-for(const car of document.querySelectorAll('.car')){const t=car.querySelector('.track'),f=[...t.children],d=[...car.querySelectorAll('.dots button')];
-const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
-const go=i=>{i=(i+f.length)%f.length;t.scrollTo({left:i*t.clientWidth})};
-car.querySelector('.prev').addEventListener('click',()=>go(cur()-1));
-car.querySelector('.next').addEventListener('click',()=>go(cur()+1));
-d.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
-car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
-let hold=false,tm=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tick=()=>{if(!hold&&!document.hidden)go(cur()+1)};
-const start=()=>{if(!rm&&!tm)tm=setInterval(tick,10000)};
-['mouseenter','focusin','touchstart'].forEach(ev=>car.addEventListener(ev,()=>{hold=true},{passive:true}));
-['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>{hold=false}));
-car.addEventListener('touchend',()=>setTimeout(()=>{hold=false},4000),{passive:true});
-start();
-t.addEventListener('scroll',()=>{const c=cur();d.forEach((b,i)=>i===c?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))},{passive:true});}
-for(const pk of document.querySelectorAll('.pick')){const big=pk.querySelector('.big');pk.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{big.src=b.dataset.src;pk.querySelectorAll('.thumbs button').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true')}))}
+const rmm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const pk of document.querySelectorAll('.pick')){const big=pk.querySelector('.pbig'),cap=pk.querySelector('.cap'),bs=[...pk.querySelectorAll('.thumbs button')];let n=0,hold=false;
+const show=i=>{n=(i+bs.length)%bs.length;const b=bs[n];big.src=b.dataset.src;big.alt=b.dataset.cap||'Picture '+(n+1);cap.textContent=b.dataset.cap;bs.forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true')};
+bs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+pk.addEventListener('mouseenter',()=>{hold=true});pk.addEventListener('mouseleave',()=>{hold=false});
+pk.addEventListener('focusin',()=>{hold=true});pk.addEventListener('focusout',()=>{hold=false});
+if(!rmm&&bs.length>1)setInterval(()=>{if(!hold&&!document.hidden)show(n+1)},10000);}
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbTxt=document.getElementById('lbTxt'),lbP=document.getElementById('lbPrev'),lbN=document.getElementById('lbNext');let lbList=[],lbI=0,lbName='';
 const lbShow=()=>{lbImg.src=lbList[lbI];lbImg.alt=lbName+' picture '+(lbI+1);lbTxt.textContent=lbName+' · '+(lbI+1)+' / '+lbList.length;lbP.disabled=lbN.disabled=lbList.length<2};
 const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
