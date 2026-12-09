@@ -282,5 +282,6 @@ const b=document.getElementById('copyBtn');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the address'}setTimeout(()=>b.textContent='Copy address',2000)});
 }
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cb4d9fab015a4445b428f68bdfe91020"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
