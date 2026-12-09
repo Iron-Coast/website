@@ -241,7 +241,7 @@ d.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
 car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
 let hold=false,tm=null;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tick=()=>{if(!hold&&!document.hidden)go(cur()+1)};
-const start=()=>{if(!rm&&!tm)tm=setInterval(tick,3000)};
+const start=()=>{if(!rm&&!tm)tm=setInterval(tick,10000)};
 ['mouseenter','focusin','touchstart'].forEach(ev=>car.addEventListener(ev,()=>{hold=true},{passive:true}));
 ['mouseleave','focusout'].forEach(ev=>car.addEventListener(ev,()=>{hold=false}));
 car.addEventListener('touchend',()=>setTimeout(()=>{hold=false},4000),{passive:true});
