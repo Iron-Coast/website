@@ -37,7 +37,10 @@ nav ul a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:28px}
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:28px;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:clamp(560px,62vw,820px);z-index:-1;background:linear-gradient(180deg,rgba(6,10,22,.55) 0%,rgba(6,10,22,.25) 45%,rgba(6,10,22,0) 70%),url(img/hero-sea.jpg) center 40%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.hero .top h1,.hero .top p{color:#f4f7fb;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero .chip{background:rgba(10,16,30,.45);border-color:rgba(255,255,255,.18);color:#e6ecf4;backdrop-filter:blur(6px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end}
 .hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:800}
 .hero h1 span{background:linear-gradient(90deg,var(--teal),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
