@@ -295,6 +295,8 @@ const b=document.getElementById('copyBtn');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy the address'}setTimeout(()=>b.textContent='Copy address',2000)});
 }
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cb4d9fab015a4445b428f68bdfe91020"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics (skipped on the owner's own browsers: open the site once with ?me to switch off, ?me=off to switch back on) -->
+<script>(function(){var k='icNoStats',q=new URLSearchParams(location.search);try{if(q.has('me')){if(q.get('me')==='off'){localStorage.removeItem(k);alert('Your visits are counted again on this browser.')}else{localStorage.setItem(k,'1');alert('Your visits are no longer counted on this browser.')}history.replaceState(null,'',location.pathname+location.hash)}if(localStorage.getItem(k))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cb4d9fab015a4445b428f68bdfe91020"}');document.body.appendChild(s)})()</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
