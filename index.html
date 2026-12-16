@@ -45,6 +45,11 @@ nav ul a:hover{color:var(--ink)}
 .hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:800}
 .hero h1 span{background:linear-gradient(90deg,light-dark(#005f5a,var(--teal)),light-dark(#0b5a96,var(--sky)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:clamp(17px,1.5vw,19px);color:var(--ink);font-weight:500;margin:0 0 20px}
+.hero .lead{margin:0 0 8px}
+.what{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,max-content);gap:8px 28px;font-size:clamp(16px,1.4vw,18px);font-weight:600;color:var(--ink);text-shadow:0 2px 14px light-dark(rgba(255,255,255,.6),rgba(0,0,0,.45))}
+.what li{display:flex;align-items:center;gap:10px}
+.what li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+@media (max-width:420px){.what{grid-template-columns:1fr 1fr;column-gap:14px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft);text-decoration:none}
 a.chip:hover{border-color:var(--teal);color:var(--ink)}
@@ -177,7 +182,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
     <div class="top">
       <h1>Software, games and smart tools <span>from the Norwegian coast</span></h1>
       <div>
-        <p>Iron Coast builds small, sharp tools: Windows apps, a game, cTrader robots and indicators, Chrome extensions, an Android app and a home that runs itself.</p>
+        <p class="lead">Iron Coast builds:</p>
+        <ul class="what"><li>Windows apps</li><li>Games</li><li>Trading robots &amp; indicators</li><li>Chrome extensions</li><li>Android apps</li><li>Smart home</li></ul>
         <a class="btn" href="#software">Explore projects ↓</a>
       </div>
     </div>
