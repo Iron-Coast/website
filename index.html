@@ -164,6 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
       <li><a href="#games">Games</a></li>
       <li><a href="#trading">Trading</a></li>
       <li><a href="#extensions">Extensions</a></li>
+      <li><a href="#android">Android</a></li>
       <li><a href="#smarthome">Smart home</a></li>
     </ul>
     <a class="btn main" href="#contact">Contact</a>
@@ -175,11 +176,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
     <div class="top">
       <h1>Software, games and smart tools <span>from the Norwegian coast</span></h1>
       <div>
-        <p>Iron Coast builds small, sharp tools: Windows apps, a game, cTrader robots and indicators, Chrome extensions and a home that runs itself.</p>
+        <p>Iron Coast builds small, sharp tools: Windows apps, a game, cTrader robots and indicators, Chrome extensions, an Android app and a home that runs itself.</p>
         <a class="btn" href="#software">Explore projects ↓</a>
       </div>
     </div>
-    <div class="chips"><span class="chip">Windows</span><span class="chip">cTrader</span><span class="chip">Chrome</span><span class="chip">Home Assistant</span><span class="chip">Made in Norway</span></div>
+    <div class="chips"><span class="chip">Windows</span><span class="chip">cTrader</span><span class="chip">Chrome</span><span class="chip">Android</span><span class="chip">Home Assistant</span><span class="chip">Made in Norway</span></div>
     <div class="bento" id="bento"></div>
   </div>
 </header>
@@ -218,6 +219,7 @@ games:'<rect x="2" y="7" width="20" height="11" rx="5.5" fill="none" stroke="cur
 trading:'<path d="M6 3v18M12 6v13M18 2v16" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="8" width="4" height="8" fill="currentColor"/><rect x="10" y="9" width="4" height="6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16" y="5" width="4" height="9" fill="currentColor"/>',
 tips:'<path d="M3 18l6-7 4 3 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 5h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
 extensions:'<path d="M4 8h4a2.5 2.5 0 1 1 5 0h4v4a2.5 2.5 0 1 0 0 5v4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+android:'<rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.2V11l1.3 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 18.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
 smarthome:'<path d="M3 11l9-7 9 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 15a3.5 3.5 0 0 1 5 0" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/>'
 };
 let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -228,6 +230,7 @@ const A={
 trading:chart,
 software:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><rect x="20" y="8" width="360" height="160" rx="14" fill="#fff" stroke="#bfe3fa"/><rect x="20" y="8" width="360" height="26" rx="14" fill="#cfeafc"/><circle cx="38" cy="21" r="4" fill="#ff5a47"/><circle cx="52" cy="21" r="4" fill="#ffc933"/><circle cx="66" cy="21" r="4" fill="#00a19a"/><rect x="40" y="50" width="120" height="12" rx="6" fill="#e3eef6"/><rect x="40" y="72" width="90" height="12" rx="6" fill="#e3eef6"/><rect x="40" y="100" width="130" height="60" rx="10" fill="#e3eef6"/><rect x="190" y="50" width="170" height="110" rx="10" fill="#9fd8ff"/><path d="M190 140l45-40 30 25 30-30 65 50v15H190z" fill="#3ab8ff"/><rect x="176" y="40" width="198" height="130" fill="rgba(58,184,255,.08)" stroke="#0b1220" stroke-width="2" stroke-dasharray="7 5"/><g fill="#fff" stroke="#0b1220" stroke-width="2"><rect x="171" y="35" width="10" height="10" rx="2"/><rect x="369" y="35" width="10" height="10" rx="2"/></g><rect x="268" y="10" width="96" height="24" rx="12" fill="#0b1220"/><text x="316" y="26" text-anchor="middle" fill="#fff" font-size="11" font-weight="600" font-family="Inter,Arial,sans-serif">Copied ✓</text></svg>`,
 extensions:()=>`<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="8" y="10" width="184" height="30" rx="15" fill="#fff" stroke="#ffc9c0"/><rect x="22" y="21" width="100" height="8" rx="4" fill="#ffe0da"/><rect x="152" y="15" width="22" height="20" rx="6" fill="#ff5a47"/><path d="M158 25l3-3 3 2 4-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="60" y="48" width="132" height="110" rx="14" fill="#fff" stroke="#ffc9c0"/>${[['AAPL',.55],['NVDA',.9],['AMD',.7],['MSFT',.4]].map((t,i)=>`<text x="72" y="${74+i*22}" font-size="11" font-weight="700" fill="#0b1220" font-family="Inter,Arial,sans-serif">${t[0]}</text><rect x="114" y="${66+i*22}" width="66" height="9" rx="4.5" fill="#ffe9e5"/><rect x="114" y="${66+i*22}" width="${66*t[1]}" height="9" rx="4.5" fill="#ff5a47"/>`).join('')}</svg>`,
+android:()=>`<svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="6" width="76" height="138" rx="14" fill="#fff" stroke="#c9d8f5" stroke-width="2"/><rect x="88" y="12" width="24" height="4" rx="2" fill="#c9d8f5"/><circle cx="100" cy="62" r="26" fill="none" stroke="#e3ebfa" stroke-width="7"/><path d="M100 36a26 26 0 0 1 22.5 39" fill="none" stroke="#3d7bfd" stroke-width="7" stroke-linecap="round"/><text x="100" y="67" text-anchor="middle" font-size="14" font-weight="700" fill="#0b1220" font-family="Inter,Arial,sans-serif">20:00</text><rect x="74" y="100" width="52" height="9" rx="4.5" fill="#e3ebfa"/><rect x="74" y="100" width="30" height="9" rx="4.5" fill="#3d7bfd"/><rect x="80" y="118" width="40" height="14" rx="7" fill="#0b1220"/></svg>`,
 smarthome:()=>`<svg viewBox="0 0 200 150" aria-hidden="true">${[['Lights',1,'#ffc933'],['Heating',1,'#ff5a47'],['Door',0,'#00a19a']].map((t,i)=>`<rect x="10" y="${12+i*44}" width="180" height="36" rx="12" fill="#fff" stroke="#f3e2a2"/><circle cx="32" cy="${30+i*44}" r="9" fill="${t[2]}"/><text x="50" y="${34+i*44}" font-size="12" font-weight="600" fill="#0b1220" font-family="Inter,Arial,sans-serif">${t[0]}</text><rect x="140" y="${21+i*44}" width="38" height="18" rx="9" fill="${t[1]?'#0b1220':'#d9dee6'}"/><circle cx="${t[1]?169:149}" cy="${30+i*44}" r="6.5" fill="#fff"/>`).join('')}</svg>`,
 games:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="300" cy="62" r="34" fill="#ff5a47"/><circle cx="300" cy="62" r="54" fill="#ff5a47" opacity=".15"/><path d="M0 150L70 80l40 30 70-75 60 55 50-35 110 95z" fill="#1d2a44"/><path d="M180 35l60 55-35 10-30-25-25 20z" fill="#2c3d5f"/><path d="M0 150l90-40 60 20 90-35 80 30 80-20v45z" fill="#2a3a5c"/><path d="M0 150l120-22 90 12 100-18 90 14v14z" fill="#3ab8ff" opacity=".5"/>${Array.from({length:22},()=>`<circle cx="${(r()*400).toFixed(0)}" cy="${(r()*60).toFixed(0)}" r="${(r()*1.3+.4).toFixed(1)}" fill="#fff" opacity=".7"/>`).join('')}</svg>`,
 tips:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><path d="M20 130H380" stroke="#9ce6cf"/><path d="M20 95H380M20 60H380" stroke="#9ce6cf" stroke-dasharray="3 5"/><path id="lp" d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30" fill="none" stroke="#00a19a" stroke-width="3" stroke-linejoin="round"/><path d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30 V130 H20Z" fill="#00a19a" opacity=".12"/><circle cx="372" cy="30" r="6" fill="#00a19a"/><circle cx="372" cy="30" r="12" fill="#00a19a" opacity=".2"/></svg>`
@@ -252,13 +255,16 @@ const S=[
 {id:'games',t:'Games',short:'Dark Apex',lede:'Fast motorcycle racing. Out now on itch.io.',k:'k5',sz:'wide',img:'img/darkapex-tunnel.jpg',g:['img/da-race.webp','img/da-dual.webp','img/da-tunnel.webp','img/da-bikes1.webp','img/da-bikes2.webp'],st:'Out now',col:'#ff5a47',items:[
  {n:'Dark Apex',s:'Out now on itch.io',live:1,a:'https://ironfjordnorway.itch.io/dark-apex',al:'Get it on itch.io',an:'$3.99 · For Windows',d:'Fast motorcycle racing. Qualify, upgrade your bike and fight your way to the Final. Race alone or against a friend in two-player dual mode.',f:['Qualifying rounds and a Final','Bike upgrades','Two-player dual mode']}
 ]},
-{id:'tips',t:'Market notes',short:'Market notes',lede:'What is on the watchlist in stocks and indices, and why.',k:'k6',sz:'wide',st:'Coming soon',col:'#00a19a',items:[
+{id:'android',t:'Android apps',short:'Screen Time Reducer',lede:'An Android app that helps kids and grown-ups spend less time on endless feeds.',k:'k2',sz:'',st:'Coming soon',col:'#3d7bfd',items:[
+ {n:'Screen Time Reducer',s:'Coming soon',d:'Set daily time limits for the apps that eat the most time, like TikTok and other short-video feeds. Made with parents in mind, and useful for anyone who wants their evenings back.',f:['Daily time limits for the apps you choose','Unused time is saved for later','Parent PIN so limits stay in place','Emergency code for a few extra minutes','Coming to Google Play']}
+]},
+{id:'tips',t:'Market notes',short:'Market notes',lede:'What is on the watchlist in stocks and indices, and why.',k:'k6',sz:'',st:'Coming soon',col:'#00a19a',items:[
  {n:'Weekly notes',s:'Coming soon',d:'Short write-ups on stocks, sectors and market trends, with the charts behind them.',f:['Ideas and screens, not personal advice','Every idea shows its reasoning']}
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
 const B=S.slice();{const g=B.findIndex(c=>c.id==='games'),t=B.findIndex(c=>c.id==='tips');[B[g],B[t]]=[B[t],B[g]]}
 document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
-const order=['software','games','trading','extensions','smarthome','tips'];
+const order=['software','games','trading','extensions','android','smarthome','tips'];
 const pickHtml=c=>{const L=c.slides||(c.id==='games'&&c.g?c.g.map(u=>[u,'']):null);if(!L)return '';
 return `<div class="pick" aria-label="${c.short} pictures"><img class="pbig" src="${L[0][0]}" alt="${L[0][1]||c.short+' picture 1'}"><p class="cap">${L[0][1]}</p><div class="thumbs">${L.map((x,i)=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${x[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>`};
 document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
