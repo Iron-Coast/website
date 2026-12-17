@@ -38,6 +38,8 @@ nav ul a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.home{width:46px;padding:0;justify-content:center;background:#fff;color:#0b1220;border-color:#fff;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.btn.home svg{width:22px;height:22px}
 .hero{padding-top:clamp(40px,6vw,80px);padding-bottom:28px;position:relative;isolation:isolate}
 .hero .top h1,.hero .top p{text-shadow:0 2px 18px light-dark(rgba(255,255,255,.6),rgba(0,0,0,.45))}
 .hero .chip{background:light-dark(rgba(255,255,255,.6),rgba(10,16,30,.45));backdrop-filter:blur(6px)}
@@ -157,7 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .small{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-row:span 1}.hero .top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.sec .wrap,.cbox{grid-template-columns:minmax(0,1fr)}nav ul{margin-left:0;order:3;width:100%}nav .btn{margin-left:auto}}
+@media(max-width:760px){.sec .wrap,.cbox{grid-template-columns:minmax(0,1fr)}nav ul{margin-left:0;order:3;width:100%}nav .btn.main{margin-left:auto}}
 @media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.big,.wide{grid-column:auto}}
 </style>
 </head>
@@ -174,6 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
       <li><a href="#smarthome">Smart home</a></li>
     </ul>
     <a class="btn main" href="#contact">Contact</a>
+    <a class="btn home" href="#top" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
   </div>
 </nav>
 
