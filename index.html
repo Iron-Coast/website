@@ -190,6 +190,38 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:24px}
 .small{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* Hero clock + release calendar (glass, black/white with a touch of blue) */
+.tc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:16px 18px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.04);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);max-width:440px;justify-self:end}
+.tcclock{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tcclock svg{width:clamp(104px,8vw,132px);height:auto;overflow:visible}
+.tcclock .rim{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.4}
+.tcclock .tk{stroke:rgba(255,255,255,.75);stroke-width:1.2;stroke-linecap:round}
+.tcclock .tk.q{stroke:#fff;stroke-width:2.4}
+.tcclock .h{stroke:#fff;stroke-width:3.6;stroke-linecap:round}
+.tcclock .m{stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.tcclock .s{stroke:#3a8bff;stroke-width:1.2;stroke-linecap:round}
+.tcclock .hub{fill:#3a8bff;stroke:#fff;stroke-width:1}
+.tcdig{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.tcdig b{font:700 17px/1 Inter,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tcdig span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:3px}
+.tchead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.tchead b{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.tchead button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.tchead button:hover{border-color:#3a8bff;color:#3a8bff}
+.tcgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px 2px;text-align:center;font:500 11.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.tcgrid .wd{font-size:9.5px;letter-spacing:.06em;opacity:.6;padding:2px 0 4px}
+.tcgrid .d{position:relative;padding:5px 0 6px;border-radius:7px;border:0;background:none;color:inherit;font:inherit;cursor:default}
+.tcgrid .d.o{opacity:.3}
+.tcgrid .d.t{outline:1px solid #fff;outline-offset:-1px;font-weight:700}
+.tcgrid .d.r{cursor:pointer;color:#fff;font-weight:700}
+.tcgrid .d.r::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#3a8bff;box-shadow:0 0 6px #3a8bff}
+.tcgrid .d.r:hover,.tcgrid .d.sel{background:rgba(58,139,255,.28)}
+.tcnote{margin:8px 0 0!important;font-size:12px!important;line-height:1.35;min-height:2.7em;opacity:.92;font-weight:500!important}
+.tcnote b{color:#8fbcff}
+.tcnote a{color:#fff}
+@media(max-width:960px){.tc{justify-self:start}}
+@media(max-width:420px){.tc{grid-template-columns:1fr;justify-items:center;gap:12px;width:100%}.tccal{width:100%}}
 /* Laptop/desktop: title smaller and the whole overview (all main pictures) fits in one screen */
 @media(min-width:961px) and (min-height:640px){
 .hero{padding-top:clamp(14px,2.2vh,28px);padding-bottom:16px}
@@ -294,10 +326,17 @@ body.ix-on #ixDock{transform:none;visibility:visible}
   <div class="wrap">
     <div class="top">
       <h1>Software, games and smart tools <span>from the Norwegian coast</span></h1>
-      <div>
-        <p class="lead">Iron Coast builds:</p>
-        <ul class="what"><li>Trading robots &amp; indicators</li><li>Games</li><li>Windows apps</li><li>Chrome extensions</li><li>Android apps</li><li>Smart home</li></ul>
-        <a class="btn" href="#trading">Explore projects ↓</a>
+      <div class="tc" aria-label="Clock and release calendar">
+        <div class="tcclock">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="rim"/><g id="tcTicks"></g>
+            <line id="tcH" x1="60" y1="60" x2="60" y2="32" class="h"/><line id="tcM" x1="60" y1="60" x2="60" y2="17" class="m"/><line id="tcS" x1="60" y1="68" x2="60" y2="12" class="s"/><circle cx="60" cy="60" r="3" class="hub"/></svg>
+          <div class="tcdig"><b id="tcTime">--:--</b><span>Stavanger</span></div>
+        </div>
+        <div class="tccal">
+          <div class="tchead"><button type="button" id="tcPrev" aria-label="Previous month">‹</button><b id="tcMonth"></b><button type="button" id="tcNext" aria-label="Next month">›</button></div>
+          <div class="tcgrid" id="tcGrid"></div>
+          <p class="tcnote" id="tcNote" aria-live="polite"></p>
+        </div>
       </div>
     </div>
     <div class="chips"><a class="chip" href="#trading">Trading</a><a class="chip" href="#software">Windows</a><a class="chip" href="#extensions">Chrome</a><a class="chip" href="#android">Android</a><a class="chip" href="#smarthome">Home Assistant</a><a class="chip" href="#contact">Made in Norway</a></div>
@@ -384,6 +423,40 @@ const S=[
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
 window.IC_S=S;
+// ----- Hero clock (Stavanger time) and release calendar -----
+// Add releases here: date (YYYY-MM-DD), what happened, optional link (#section or URL)
+const RELEASES=[
+ {d:'2026-12-15',t:'Steady Hand Panel submitted to the cTrader Store',a:'#trading'},
+ {d:'2026-12-18',t:'TickerPulse web version live on ironcoast.no',a:'/tickerpulse/'}
+];
+{const $=id=>document.getElementById(id),TZ='Europe/Oslo';
+ const tk=$('tcTicks');if(tk){let h='';for(let i=0;i<60;i++){const q=i%5===0,a=i*6*Math.PI/180,r1=q?47:51,r2=54;h+=`<line class="tk${i%15===0?' q':''}" x1="${(60+r1*Math.sin(a)).toFixed(2)}" y1="${(60-r1*Math.cos(a)).toFixed(2)}" x2="${(60+r2*Math.sin(a)).toFixed(2)}" y2="${(60-r2*Math.cos(a)).toFixed(2)}"/>`;if(!q)continue}tk.innerHTML=h}
+ const parts=()=>{const o={};for(const p of new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23'}).formatToParts(new Date()))o[p.type]=p.value;return o};
+ const rot=(el,deg)=>el&&el.setAttribute('transform',`rotate(${deg.toFixed(2)} 60 60)`);
+ function tick(){const p=parts(),h=+p.hour,m=+p.minute,sec=+p.second;rot($('tcH'),(h%12)*30+m*.5);rot($('tcM'),m*6+sec*.1);rot($('tcS'),sec*6);if($('tcTime'))$('tcTime').textContent=p.hour+':'+p.minute}
+ tick();setInterval(tick,1000);
+ const today=(()=>{const p=parts();return p.year+'-'+p.month+'-'+p.day})();
+ let vy=+today.slice(0,4),vm=+today.slice(5,7)-1,sel='';
+ const byDay={};for(const r of RELEASES)(byDay[r.d]=byDay[r.d]||[]).push(r);
+ const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ const pad=n=>String(n).padStart(2,'0');
+ function note(){const n=$('tcNote');if(!n)return;
+   if(sel&&byDay[sel]){n.innerHTML=byDay[sel].map(r=>`<b>${fmt(r.d)}</b> · ${r.a?`<a href="${r.a}">${r.t}</a>`:r.t}`).join('<br>');return}
+   const up=RELEASES.filter(r=>r.d>=today).sort((a,b)=>a.d<b.d?-1:1)[0],last=RELEASES.filter(r=>r.d<=today).sort((a,b)=>a.d<b.d?1:-1)[0];
+   const r=up&&up.d>today?up:last;n.innerHTML=r?`<b>${r.d>today?'Next':'Latest'} · ${fmt(r.d)}</b> ${r.a?`<a href="${r.a}">${r.t}</a>`:r.t}`:'Release dates appear here.'}
+ function draw(){const g=$('tcGrid');if(!g)return;
+   $('tcMonth').textContent=new Date(vy,vm,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+   const first=(new Date(vy,vm,1).getDay()+6)%7,days=new Date(vy,vm+1,0).getDate(),prev=new Date(vy,vm,0).getDate();
+   let h=['Mo','Tu','We','Th','Fr','Sa','Su'].map(w=>`<span class="wd">${w}</span>`).join('');
+   const cells=Math.ceil((first+days)/7)*7;
+   for(let i=0;i<cells;i++){let y=vy,m=vm,d=i-first+1,o='';if(d<1){d=prev+d;m--;o=' o'}else if(d>days){d-=days;m++;o=' o'}
+     const dt=new Date(y,m,d),key=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()),rel=byDay[key];
+     h+=rel?`<button type="button" class="d r${o}${key===today?' t':''}${key===sel?' sel':''}" data-k="${key}" title="${rel.map(r=>r.t).join(' · ').replace(/"/g,'&quot;')}">${d}</button>`:`<span class="d${o}${key===today?' t':''}">${d}</span>`}
+   g.innerHTML=h;note()}
+ if($('tcGrid')){$('tcGrid').addEventListener('click',e=>{const b=e.target.closest('.d.r');if(!b)return;sel=sel===b.dataset.k?'':b.dataset.k;draw()});
+   $('tcPrev').onclick=()=>{vm--;if(vm<0){vm=11;vy--}sel='';draw()};$('tcNext').onclick=()=>{vm++;if(vm>11){vm=0;vy++}sel='';draw()};draw()}
+}
+
 {const fit=()=>{const h=document.querySelector('.hero'),bn=document.getElementById('bento');if(!h||!bn)return;
  const top=bn.getBoundingClientRect().top-h.getBoundingClientRect().top;document.documentElement.style.setProperty('--heroTop',Math.round(top)+'px')};
  addEventListener('resize',fit);addEventListener('load',fit);requestAnimationFrame(fit);setTimeout(fit,50)}
