@@ -496,16 +496,18 @@ const RELEASES=[
  const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
  const pad=n=>String(n).padStart(2,'0');
  function note(){const n=$('tcNote');if(!n)return;
-   if(sel&&byDay[sel]){n.innerHTML=byDay[sel].map(r=>`<b>${fmt(r.d)}</b> · ${r.a?`<a href="${r.a}">${r.t}</a>`:r.t}`).join('<br>');return}
-   const up=RELEASES.filter(r=>r.d>=today).sort((a,b)=>a.d<b.d?-1:1)[0],last=RELEASES.filter(r=>r.d<=today).sort((a,b)=>a.d<b.d?1:-1)[0];
-   const r=up&&up.d>today?up:last;n.innerHTML=r?`<b>${r.d>today?'Next':'Latest'} · ${fmt(r.d)}</b> ${r.a?`<a href="${r.a}">${r.t}</a>`:r.t}`:'Release dates appear here.'}
+   const item=r=>r.a?`<a href="${r.a}">${r.t}</a>`:r.t;
+   if(sel&&byDay[sel]){n.innerHTML=byDay[sel].map(item).join('<br>');return}
+   // Everything in the month shown, without dates
+   const mk=vy+'-'+pad(vm+1),list=RELEASES.filter(r=>r.d.slice(0,7)===mk).sort((a,b)=>a.d<b.d?-1:1);
+   n.innerHTML=list.length?list.map(item).join('<br>'):'No releases this month.'}
  function draw(){const g=$('tcGrid');if(!g)return;
    $('tcMonth').textContent=new Date(vy,vm,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
    const first=(new Date(vy,vm,1).getDay()+6)%7,days=new Date(vy,vm+1,0).getDate(),prev=new Date(vy,vm,0).getDate();
    let h=['Mo','Tu','We','Th','Fr','Sa','Su'].map(w=>`<span class="wd">${w}</span>`).join('');
    const cells=Math.ceil((first+days)/7)*7;
    for(let i=0;i<cells;i++){let y=vy,m=vm,d=i-first+1,o='';if(d<1){d=prev+d;m--;o=' o'}else if(d>days){d-=days;m++;o=' o'}
-     const dt=new Date(y,m,d),key=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()),rel=byDay[key];
+     const dt=new Date(y,m,d),key=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate()),rel=key>=today&&byDay[key];
      h+=rel?`<button type="button" class="d r${o}${key===today?' t':''}${key===sel?' sel':''}" data-k="${key}" title="${rel.map(r=>r.t).join(' · ').replace(/"/g,'&quot;')}">${d}</button>`:`<span class="d${o}${key===today?' t':''}">${d}</span>`}
    g.innerHTML=h;note()}
  if($('tcGrid')){$('tcGrid').addEventListener('click',e=>{const b=e.target.closest('.d.r');if(!b)return;sel=sel===b.dataset.k?'':b.dataset.k;draw()});
