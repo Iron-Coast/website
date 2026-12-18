@@ -110,7 +110,7 @@ function showChart(symbol){
   const fix={"PEPPERSTONE:NATGAS":"NYMEX:NG1!","PEPPERSTONE:COPPER":"COMEX:HG1!"};
   symbol=fix[symbol]||symbol.replace(/^PEPPERSTONE:/,"");
   localStorage.setItem("tp:webChart",symbol);
-  $("symName").textContent=symbol;$("ext").hidden=true;
+  $("symName").textContent=symbol;$("ext").hidden=true;$("chart").style.filter="";
   const cfg={autosize:true,symbol,interval:"D",timezone:tz,theme:"dark",style:"1",locale:"en",backgroundColor:"#0e121b",gridColor:"rgba(42,46,57,0.4)",allow_symbol_change:true,save_image:false,hide_side_toolbar:false,withdateranges:true,support_host:"https://www.tradingview.com"};
   $("chart").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));
 }
@@ -125,7 +125,7 @@ $("go").onsubmit=e=>{e.preventDefault();showChart($("q").value);$("q").value=""}
 addEventListener("message",e=>{
   if(e.origin!==location.origin||!e.data)return;
   if(e.data.tp==="chart")showChart(e.data.symbol);
-  if(e.data.tp==="page"&&typeof e.data.url==="string"&&/^(https:\/\/|http:\/\/localhost)/.test(e.data.url)){$("symName").textContent=e.data.title||"";$("chart").src=e.data.url;$("ext").hidden=!e.data.ext;if(e.data.ext){$("ext").href=e.data.ext;$("ext").textContent="· "+(e.data.extLabel||"Open in new tab")+" ↗"}}
+  if(e.data.tp==="page"&&typeof e.data.url==="string"&&/^(https:\/\/|http:\/\/localhost)/.test(e.data.url)){$("symName").textContent=e.data.title||"";$("chart").src=e.data.url;$("chart").style.filter=e.data.dark?"invert(.9) hue-rotate(180deg)":"";$("ext").hidden=!e.data.ext;if(e.data.ext){$("ext").href=e.data.ext;$("ext").textContent="· "+(e.data.extLabel||"Open in new tab")+" ↗"}}
   if(e.data.tp==="screener"){const d=e.data,cfg=d.crypto?{width:"100%",height:"100%",defaultColumn:"overview",screener_type:"crypto_mkt",displayCurrency:"USD",colorTheme:"dark",locale:"en"}:{width:"100%",height:"100%",defaultColumn:"overview",defaultScreen:"general",market:d.market||"america",showToolbar:true,colorTheme:"dark",locale:"en"};
     $("symName").textContent=d.crypto?"Crypto screener":"Screener · "+(d.market||"america");
     $("chart").src="https://s.tradingview.com/embed-widget/"+(d.crypto?"crypto-mkt-screener/":"screener/")+"?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg))}

@@ -111,7 +111,7 @@
   function pageMsg(url) {
     try {
       const u = new URL(url, location.href);
-      if (/(^|\.)desmos\.com$/.test(u.hostname)) return { tp: "page", url: u.href, title: "Calculator", ext: u.href };
+      if (/(^|\.)desmos\.com$/.test(u.hostname)) return { tp: "page", url: u.href, title: "Calculator", ext: u.href, dark: true };
       if (/(^|\.)wise\.com$/.test(u.hostname) && u.pathname.includes("currency-converter")) return { tp: "page", url: BASE + "fx.html", title: "Currency converter", ext: u.href };
       if (/(^|\.)finance\.yahoo\.com$/.test(u.hostname) && u.pathname.startsWith("/quote/")) {
         const tv = (shownSymbol || decodeURIComponent(u.pathname.split("/")[2] || "")).toUpperCase().replace(/^PEPPERSTONE:/, "");
