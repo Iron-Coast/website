@@ -121,6 +121,29 @@
     return null;
   }
 
+  // Screener country from the ticker shown in the panel (exchange prefix or Yahoo suffix)
+  const EXCH_MARKET = { NASDAQ: "america", NYSE: "america", AMEX: "america", NYSEARCA: "america", CBOE: "america", OTC: "america", DJI: "america", SP: "america",
+    OSL: "norway", OSE: "norway", STO: "sweden", OMXSTO: "sweden", NGM: "sweden", CPH: "denmark", OMXCOP: "denmark", OMXC: "denmark", HEL: "finland", OMXHEX: "finland", ICEIS: "iceland",
+    XETR: "germany", FWB: "germany", GETTEX: "germany", TRADEGATE: "germany", EPA: "france", AMS: "netherlands", EBR: "belgium", ELI: "portugal", LSE: "uk", LSIN: "uk",
+    MIL: "italy", BME: "spain", SIX: "switzerland", VIE: "austria", WSE: "poland", TSX: "canada", TSXV: "canada", ASX: "australia", NZX: "newzealand",
+    TSE: "japan", HKEX: "hongkong", SSE: "china", SZSE: "china", NSE: "india", BSE: "india", KRX: "korea", TWSE: "taiwan", SGX: "singapore", BMFBOVESPA: "brazil", BMV: "mexico", JSE: "rsa" };
+  const SUFFIX_MARKET = { OL: "norway", ST: "sweden", CO: "denmark", HE: "finland", IC: "iceland", DE: "germany", F: "germany", PA: "france", AS: "netherlands", BR: "belgium", LS: "portugal",
+    L: "uk", MI: "italy", MC: "spain", SW: "switzerland", VI: "austria", WA: "poland", TO: "canada", V: "canada", AX: "australia", NZ: "newzealand", T: "japan", HK: "hongkong",
+    SS: "china", SZ: "china", NS: "india", BO: "india", KS: "korea", TW: "taiwan", SI: "singapore", SA: "brazil", MX: "mexico", JO: "rsa" };
+  const CRYPTO_EX = /^(BINANCE|COINBASE|BITSTAMP|KRAKEN|BYBIT|OKX|BITFINEX|CRYPTO|CRYPTOCAP)$/;
+  function marketOf(sym) {
+    sym = String(sym || "").toUpperCase();
+    const i = sym.indexOf(":");
+    if (i > 0) {
+      const ex = sym.slice(0, i);
+      if (CRYPTO_EX.test(ex)) return null;
+      if (EXCH_MARKET[ex]) return EXCH_MARKET[ex];
+      sym = sym.slice(i + 1);
+    }
+    const m = sym.match(/\.([A-Z]{1,2})$/);
+    return m ? SUFFIX_MARKET[m[1]] || null : null;
+  }
+
   function screenerMsg(url) {
     try {
       const u = new URL(url, location.href);
@@ -128,7 +151,7 @@
       if (u.pathname.startsWith("/crypto-coins-screener")) return { tp: "screener", crypto: true };
       if (u.pathname.startsWith("/screener")) {
         const st = typeof state !== "undefined" ? state : {};
-        return { tp: "screener", market: SCREENER_MARKET[st.marketPrefix] || "america" };
+        return { tp: "screener", market: marketOf(shownSymbol) || SCREENER_MARKET[st.marketPrefix] || "america" };
       }
     } catch {}
     return null;

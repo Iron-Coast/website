@@ -355,7 +355,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
   setNav();addEventListener("resize",setNav);if(window.ResizeObserver)new ResizeObserver(setNav).observe(nav);
   let loaded=false,mode="",shown="";
   function on(v){
-    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html?v=20261218e";loaded=true}
+    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html?v=20261218f";loaded=true}
     body.classList.toggle("tp-on",v);$("tpSw").setAttribute("aria-pressed",v);
     if(!v)$("tpChart").hidden=true;
     try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}
