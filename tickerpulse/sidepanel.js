@@ -5901,7 +5901,7 @@ async function renderTradingViewGainers() {
   container.style.padding = "6px";
   container.style.boxSizing = "border-box";
 
-  const isNonStock = state.assetClass !== "stocks";
+  const isNonStock = !!state.assetClass && state.assetClass !== "stocks"; // blank = stocks (web version starts without it)
   let mktName = state.marketPrefix;
 
   if (isNonStock) {
