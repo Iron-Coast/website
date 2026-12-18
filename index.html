@@ -201,8 +201,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .btn.home:hover{background:rgba(255,255,255,.26)}
 .tile .st,.card .st{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 
-#dlTide{border:1px solid rgba(58,139,255,.45);border-radius:18px;padding:20px 22px;max-width:min(420px,90vw);background:rgba(15,22,38,.92);color:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#dlTide::backdrop{background:rgba(0,0,0,.45)}
+#dlTide{position:fixed;margin:0;inset:auto;width:min(400px,calc(100vw - 16px));box-sizing:border-box;border:1px solid rgba(58,139,255,.45);border-radius:18px;padding:20px 22px;max-width:min(420px,90vw);background:rgba(15,22,38,.92);color:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#dlTide::backdrop{background:rgba(0,0,0,.25)}
 #dlTide h3{margin:0 0 8px;font:800 19px "Plus Jakarta Sans",Inter,sans-serif}
 #dlTide p{margin:0 0 16px;font-size:14px;line-height:1.45;opacity:.85}
 #dlTide .dlbtns{display:flex;flex-wrap:wrap;gap:8px}
@@ -467,8 +467,14 @@ const S=[
 ];
 window.IC_S=S;
 // Tidewise in Downloads: ask first (Download / Read more / Cancel)
+// The pop-up opens right below the clock box, lined up with its right edge
+function placeTide(){const d=document.getElementById('dlTide'),t=document.querySelector('.tc');if(!d||!d.open||!t)return;
+ const r=t.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,vw=document.documentElement.clientWidth;
+ let left=Math.min(r.right-w,vw-w-8);left=Math.max(8,left);let top=r.bottom+10;if(top+h>innerHeight-8)top=Math.max(8,innerHeight-h-8);
+ d.style.left=left+'px';d.style.top=top+'px'}
+addEventListener('scroll',placeTide,{passive:true});addEventListener('resize',placeTide);
 document.addEventListener('click',e=>{const d=document.getElementById('dlTide');if(!d||!d.showModal)return;
- if(e.target.closest('#tcTide')){e.preventDefault();d.showModal();return}
+ if(e.target.closest('#tcTide')){e.preventDefault();d.showModal();placeTide();return}
  if(e.target===d||e.target.closest('#dlTide a'))d.close()});
 // Stores / Downloads switch beside the clock
 document.querySelectorAll('.tctabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tctabs button').forEach(x=>{x.classList.toggle('on',x===b);document.getElementById(x.dataset.l).hidden=x!==b})});
