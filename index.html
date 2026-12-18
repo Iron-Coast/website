@@ -169,6 +169,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-row:span 1}.hero .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.sec .wrap,.cbox{grid-template-columns:minmax(0,1fr)}nav ul{margin-left:0;order:3;width:100%}nav .btn.main{margin-left:auto}}
 @media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.big,.wide{grid-column:auto}}
+/* TickerPulse side panel */
+.tpsw{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px inherit;font-family:inherit;cursor:pointer}
+.tpsw .knob{width:38px;height:22px;border-radius:99px;background:light-dark(#c9d0da,#3a4152);position:relative;transition:background .2s;flex:none}
+.tpsw .knob::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tpsw[aria-pressed=true] .knob{background:#e53935}
+.tpsw[aria-pressed=true] .knob::after{transform:translateX(16px)}
+.tpsw .tpdot{width:10px;height:10px;border-radius:2px;background:#e53935}
+:root{--tpw:min(520px,100vw);--navh:71px}
+#tpDock{position:fixed;top:var(--navh);right:0;bottom:0;width:var(--tpw);z-index:30;background:#131722;border-left:1px solid #262c3a;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.35);transform:translateX(100%);transition:transform .25s ease;visibility:hidden}
+body.tp-on #tpDock{transform:none;visibility:visible}
+.tpbar{display:flex;align-items:center;gap:10px;padding:7px 10px;background:#0e121b;border-bottom:1px solid #262c3a;color:#d1d4dc;font-size:13px}
+.tpbar b{font-size:14px;flex:1;display:flex;align-items:center;gap:7px}
+.tpbar b::before{content:"";width:10px;height:10px;border-radius:2px;background:#e53935}
+.tpbar a,.tpbar button{background:#1c2130;border:1px solid #2c3345;color:#d1d4dc;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer;text-decoration:none}
+.tpbar a:hover,.tpbar button:hover{background:#e53935;border-color:#e53935;color:#fff}
+#tpDock iframe,#tpChart iframe{flex:1;border:0;width:100%;background:#131722}
+#tpChart{position:fixed;top:var(--navh);left:0;right:var(--tpw);bottom:0;z-index:29;background:#0e121b;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.4)}
+#tpChart[hidden],#tpDock[hidden]{display:none}
+@media(min-width:1100px){body.tp-on{padding-right:var(--tpw)}}
+@media(max-width:1599px){body.tp-on nav ul{display:none}}
+@media(max-width:1099px){#tpChart{right:0;z-index:31}}
+@media(max-width:760px){nav .wrap{column-gap:10px}.tpsw .tpname{display:none}.tpsw{padding:0 6px;gap:6px}}
+@media(max-width:420px){.tpsw .tpdot{display:none}.tpsw{padding:0;border:0;background:transparent}nav .btn.main{padding:0 11px}}
 </style>
 </head>
 <body>
@@ -185,6 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
     </ul>
     <a class="btn main" href="#contact">Contact</a>
     <a class="btn home" href="#top" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <button class="tpsw" id="tpSw" aria-pressed="false" title="Show or hide the TickerPulse market panel"><span class="tpdot"></span><span class="tpname">TickerPulse</span><span class="knob"></span></button>
   </div>
 </nav>
 
@@ -315,5 +339,49 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
 <!-- Cloudflare Web Analytics (skipped on the owner's own browsers: open the site once with ?me to switch off, ?me=off to switch back on) -->
 <script>(function(){var k='icNoStats',q=new URLSearchParams(location.search);try{if(q.has('me')){if(q.get('me')==='off'){localStorage.removeItem(k);alert('Your visits are counted again on this browser.')}else{localStorage.setItem(k,'1');alert('Your visits are no longer counted on this browser.')}history.replaceState(null,'',location.pathname+location.hash)}if(localStorage.getItem(k))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cb4d9fab015a4445b428f68bdfe91020"}');document.body.appendChild(s)})()</script>
 <!-- End Cloudflare Web Analytics -->
+<aside id="tpDock" aria-label="TickerPulse panel">
+  <div class="tpbar"><b>TickerPulse</b><a href="/tickerpulse/" target="_blank" rel="noopener" title="Open TickerPulse as its own page">Pop out ↗</a><button type="button" id="tpOff" title="Close the panel">✕</button></div>
+  <iframe id="tpFrame" title="TickerPulse panel"></iframe>
+</aside>
+<div id="tpChart" hidden>
+  <div class="tpbar"><b id="tpSym">Chart</b><button type="button" id="tpChartX">✕ Close chart</button></div>
+  <iframe id="tpChartF" title="Chart" allowfullscreen></iframe>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id),body=document.body,KEY="ic:tickerpulse";
+  const nav=document.querySelector("nav");
+  const setNav=()=>document.documentElement.style.setProperty("--navh",nav.offsetHeight+"px");
+  setNav();addEventListener("resize",setNav);if(window.ResizeObserver)new ResizeObserver(setNav).observe(nav);
+  let loaded=false,lastSym=null;
+  function on(v){
+    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html";loaded=true}
+    body.classList.toggle("tp-on",v);$("tpSw").setAttribute("aria-pressed",v);
+    if(!v)$("tpChart").hidden=true;
+    try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}
+  }
+  function chart(sym){
+    sym=String(sym||"").toUpperCase();if(!sym)return;
+    const fix={"PEPPERSTONE:NATGAS":"NYMEX:NG1!","PEPPERSTONE:COPPER":"COMEX:HG1!"};
+    sym=fix[sym]||sym.replace(/^PEPPERSTONE:/,"");
+    $("tpSym").textContent=sym;
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Etc/UTC";
+    const cfg={autosize:true,symbol:sym,interval:"D",timezone:tz,theme:"dark",style:"1",locale:"en",backgroundColor:"#0e121b",gridColor:"rgba(42,46,57,0.4)",allow_symbol_change:true,save_image:false,withdateranges:true,support_host:"https://www.tradingview.com"};
+    $("tpChartF").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en#"+encodeURIComponent(JSON.stringify(cfg));
+    $("tpChart").hidden=false;
+  }
+  $("tpSw").onclick=()=>on(!body.classList.contains("tp-on"));
+  $("tpOff").onclick=()=>on(false);
+  $("tpChartX").onclick=()=>{$("tpChart").hidden=true};
+  addEventListener("message",e=>{
+    if(e.origin!==location.origin||!e.data||e.source!==$("tpFrame").contentWindow)return;
+    if(e.data.tp==="symbol"){if(lastSym!==null&&e.data.symbol!==lastSym)chart(e.data.symbol);lastSym=e.data.symbol}
+    if(e.data.tp==="chart")chart(e.data.symbol);
+    if(e.data.tp==="upgrade")window.open("/tickerpulse/#pro","_blank","noopener");
+  });
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("tpChart").hidden)$("tpChart").hidden=true});
+  try{if(localStorage.getItem(KEY)==="1")on(true)}catch(e){}
+})();
+</script>
 </body>
 </html>

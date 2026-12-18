@@ -125,6 +125,7 @@ $("go").onsubmit=e=>{e.preventDefault();showChart($("q").value);$("q").value=""}
 addEventListener("message",e=>{
   if(e.origin!==location.origin||!e.data)return;
   if(e.data.tp==="chart")showChart(e.data.symbol);
+  if(e.data.tp==="symbol"&&e.data.symbol){const cur=$("symName").textContent,n=e.data.symbol.toUpperCase().replace(/^PEPPERSTONE:/,"");if(n!==cur)showChart(e.data.symbol)}
   if(e.data.tp==="upgrade")openAcct(me.pro?"me":"buy");
 });
 const API="https://tickerpulse-proxy.tickerpulse-web.workers.dev";
@@ -181,7 +182,7 @@ $("inCode").onkeydown=e=>{if(e.key==="Enter")$("verify").click()};
 $("manage").onclick=async()=>{busy("manage",true);const j=await api("/pay/portal",{body:{back:location.origin+location.pathname}});busy("manage",false);
   if(j.url)location.href=j.url;else msg("meMsg",j.error)};
 $("signout").onclick=()=>{localStorage.removeItem("tp:token");localStorage.setItem("tp:webPro","0");me={pro:false};renderPro();loadPanel();$("acct").close()};
-checkPro().finally(loadPanel);
+checkPro().finally(()=>{loadPanel();if(location.hash==="#pro"){history.replaceState(null,"",location.pathname);openAcct()}});
 setPanel(localStorage.getItem("tp:webPanel")!=="0");
 showChart(localStorage.getItem("tp:webChart")||"NASDAQ:AAPL");
 </script>

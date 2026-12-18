@@ -5040,6 +5040,8 @@ function renderTradingViewChart() {
     else if (state.marketPrefix === "OMXC") { fullSymbol = `OMXCOP:${safeTicker.replace("-", "_")}`; yahooSymbol += ".CO"; }
     else { fullSymbol = `PEPPERSTONE:${safeTicker}`; }
   }
+  // Web version: tell the page which symbol is shown (opens the big chart there)
+  if (typeof window.TP_onSymbol === "function") window.TP_onSymbol(fullSymbol);
   const badgeEl = document.getElementById("chart-title-badge");
   const yahooLink = document.getElementById("yahoo-chart-link");
 

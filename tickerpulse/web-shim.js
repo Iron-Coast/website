@@ -7,7 +7,8 @@
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const LIVE = "https://tickerpulse-proxy.tickerpulse-web.workers.dev";
   // ?liveproxy on localhost tests against the real Cloudflare Worker
-  const PROXY = window.TP_PROXY || (LOCAL && !/[?&]liveproxy/.test(location.search) ? location.origin + "/proxy" : LIVE);
+  // Only the TickerPulse dev server (port 8787) has its own /proxy; any other local server uses the live Worker
+  const PROXY = window.TP_PROXY || (LOCAL && location.port === "8787" && !/[?&]liveproxy/.test(location.search) ? location.origin + "/proxy" : LIVE);
 
   // Hosts a web page cannot read directly (no CORS / needs cookies) – these go through the proxy.
   const PROXIED = ["query1.finance.yahoo.com", "query2.finance.yahoo.com", "finance.yahoo.com", "news.google.com"];
@@ -80,6 +81,11 @@
     if (sym) { e.preventDefault(); window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); }
     else if (/^https?:/.test(a.href) && new URL(a.href).origin !== location.origin && !a.target) a.target = "_blank";
   }, true);
+
+  // The page listens for the shown symbol (big chart / chart overlay on ironcoast.no)
+  window.TP_onSymbol = function (symbol) {
+    if (embedded && symbol) window.parent.postMessage({ tp: "symbol", symbol }, location.origin);
+  };
 
   // ExtPay stand-in. The page (index.html) checks PRO with the server (Stripe) before it loads
   // this panel and stores the answer in tp:webPro. Buying / signing in happens in the page.
