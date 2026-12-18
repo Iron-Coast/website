@@ -95,6 +95,7 @@ a.chip:hover{border-color:var(--teal);color:var(--ink)}
 .thumbs button:hover{opacity:1}
 .thumbs button[aria-pressed]{border-color:var(--teal);opacity:1}
 .thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.thumbs img[src*="da-bikes"]{object-fit:contain;background:#05080f}
 .deco{display:block;width:100%;max-width:360px;aspect-ratio:16/10;object-fit:cover;margin-top:24px;border-radius:16px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 100%)}
 @media(max-width:760px){.deco{max-width:260px}}
 .gal{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
