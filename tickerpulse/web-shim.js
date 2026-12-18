@@ -72,6 +72,8 @@
   window.open = function (url, target, features) {
     const sym = embedded && url && chartSymbol(url);
     if (sym) { window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); return null; }
+    const scr = embedded && url && screenerMsg(url);
+    if (scr) { post(scr); return null; }
     return realOpen(url, target, features);
   };
   document.addEventListener("click", e => {
@@ -83,9 +85,37 @@
   }, true);
 
   // The page listens for the shown symbol (big chart / chart overlay on ironcoast.no)
+  let shownSymbol = "";
   window.TP_onSymbol = function (symbol) {
+    shownSymbol = symbol || shownSymbol;
     if (embedded && symbol) window.parent.postMessage({ tp: "symbol", symbol }, location.origin);
   };
+  const post = msg => window.parent.postMessage(msg, location.origin);
+
+  // Clicking the panel's own chart (a click, not a drag) opens the big chart on the page
+  if (embedded) {
+    let down = null;
+    document.addEventListener("pointerdown", e => { down = e.target.closest && e.target.closest("#tradingview-widget-container") ? [e.clientX, e.clientY] : null; }, true);
+    document.addEventListener("pointerup", e => {
+      if (down && Math.abs(e.clientX - down[0]) < 6 && Math.abs(e.clientY - down[1]) < 6 && shownSymbol) post({ tp: "chart", symbol: shownSymbol });
+      down = null;
+    }, true);
+  }
+
+  // Screener button: show TradingView's screener for the panel's market on the page
+  const SCREENER_MARKET = { NASDAQ: "america", NYSE: "america", DJI: "america", OSE: "norway", OMXSTO: "sweden", OMXC: "denmark", EPA: "france", AMS: "netherlands", EBR: "belgium", ELI: "portugal", XETR: "germany", SSE: "china" };
+  function screenerMsg(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (!/(^|\.)tradingview\.com$/.test(u.hostname)) return null;
+      if (u.pathname.startsWith("/crypto-coins-screener")) return { tp: "screener", crypto: true };
+      if (u.pathname.startsWith("/screener")) {
+        const st = typeof state !== "undefined" ? state : {};
+        return { tp: "screener", market: SCREENER_MARKET[st.marketPrefix] || "america" };
+      }
+    } catch {}
+    return null;
+  }
 
   // ExtPay stand-in. The page (index.html) checks PRO with the server (Stripe) before it loads
   // this panel and stores the answer in tp:webPro. Buying / signing in happens in the page.
