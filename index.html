@@ -344,7 +344,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
   <iframe id="tpFrame" title="TickerPulse panel"></iframe>
 </aside>
 <div id="tpChart" hidden>
-  <div class="tpbar"><b id="tpSym">Chart</b><button type="button" id="tpChartX">✕ Close chart</button></div>
+  <div class="tpbar"><b id="tpSym">Chart</b><a id="tpExt" href="#" target="_blank" rel="noopener" hidden>Open on site ↗</a><button type="button" id="tpChartX">✕ Close</button></div>
   <iframe id="tpChartF" title="Chart" allowfullscreen></iframe>
 </div>
 <script>
@@ -355,13 +355,13 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
   setNav();addEventListener("resize",setNav);if(window.ResizeObserver)new ResizeObserver(setNav).observe(nav);
   let loaded=false,mode="",shown="";
   function on(v){
-    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html?v=20261218c";loaded=true}
+    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html?v=20261218d";loaded=true}
     body.classList.toggle("tp-on",v);$("tpSw").setAttribute("aria-pressed",v);
     if(!v)$("tpChart").hidden=true;
     try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}
   }
   function chart(sym){
-    sym=String(sym||"").toUpperCase();if(!sym)return;mode="chart";shown=sym;
+    sym=String(sym||"").toUpperCase();if(!sym)return;mode="chart";shown=sym;$("tpExt").hidden=true;
     const fix={"PEPPERSTONE:NATGAS":"NYMEX:NG1!","PEPPERSTONE:COPPER":"COMEX:HG1!"};
     sym=fix[sym]||sym.replace(/^PEPPERSTONE:/,"");
     $("tpSym").textContent=sym;
@@ -370,7 +370,12 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
     $("tpChartF").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));
     $("tpChart").hidden=false;
   }
-  function screener(d){mode="screener";
+  function page(d){
+    mode="page";$("tpSym").textContent=d.title||"";
+    $("tpChartF").src=d.url;$("tpExt").hidden=!d.ext;if(d.ext){$("tpExt").href=d.ext;$("tpExt").textContent=(d.extLabel||"Open in new tab")+" ↗"}
+    $("tpChart").hidden=false;
+  }
+  function screener(d){mode="screener";$("tpExt").hidden=true;
     const base="https://s.tradingview.com/embed-widget/";
     const cfg=d.crypto?{width:"100%",height:"100%",defaultColumn:"overview",screener_type:"crypto_mkt",displayCurrency:"USD",colorTheme:"dark",locale:"en",isTransparent:false}
       :{width:"100%",height:"100%",defaultColumn:"overview",defaultScreen:"general",market:d.market||"america",showToolbar:true,colorTheme:"dark",locale:"en",isTransparent:false};
@@ -387,6 +392,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
     // But while the big chart is open, it follows the panel.
     if(e.data.tp==="symbol"&&!$("tpChart").hidden&&mode==="chart"&&e.data.symbol!==shown)chart(e.data.symbol);
     if(e.data.tp==="screener")screener(e.data);
+    if(e.data.tp==="page"&&typeof e.data.url==="string"&&/^(https:\/\/|\/|http:\/\/localhost)/.test(e.data.url))page(e.data);
     if(e.data.tp==="chart")chart(e.data.symbol);
     if(e.data.tp==="upgrade")window.open("/tickerpulse/#pro","_blank","noopener");
   });

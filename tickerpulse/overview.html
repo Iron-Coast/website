@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview – TickerPulse</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0e121b;color:#d1d4dc;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.box{background:#131722;border:1px solid #262c3a;border-radius:12px;overflow:hidden}
+.box iframe{display:block;width:100%;border:0}
+.wide{grid-column:1/-1}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<script>
+// TradingView widgets for one symbol: ?s=NASDAQ:AAPL, OSL:NOD or a bare AAPL (the exchange is looked up)
+const API="https://tickerpulse-proxy.tickerpulse-web.workers.dev";
+const EX={NMS:"NASDAQ",NGM:"NASDAQ",NCM:"NASDAQ",NAS:"NASDAQ",NYQ:"NYSE",NYS:"NYSE",ASE:"AMEX",PCX:"AMEX",BTS:"AMEX"};
+async function resolve(s){
+  if(s.includes(":"))return s;
+  try{
+    const u="https://query1.finance.yahoo.com/v1/finance/search?q="+encodeURIComponent(s)+"&quotesCount=5&newsCount=0";
+    const j=await (await fetch(API+"?u="+encodeURIComponent(u))).json();
+    const q=(j.quotes||[]).find(x=>(x.symbol||"").toUpperCase()===s)||(j.quotes||[])[0];
+    if(q&&EX[q.exchange])return EX[q.exchange]+":"+s;
+  }catch(e){}
+  return s;
+}
+(async()=>{
+  const s=await resolve((new URLSearchParams(location.search).get("s")||"NASDAQ:AAPL").toUpperCase());
+  const tv=(name,cfg,h,cls)=>`<div class="box ${cls||""}"><iframe title="${name}" style="height:${h}px" src="https://s.tradingview.com/embed-widget/${name}/?locale=en#${encodeURIComponent(JSON.stringify(Object.assign({symbol:s,colorTheme:"dark",isTransparent:true,locale:"en",width:"100%",height:h},cfg)))}"></iframe></div>`;
+  document.title=s+" – overview";
+  document.getElementById("g").innerHTML=
+    tv("single-quote",{},90,"wide")+
+    tv("financials",{displayMode:"regular"},560)+
+    tv("technical-analysis",{interval:"1D",showIntervalTabs:true},560);
+})();
+</script>
+</body>
+</html>

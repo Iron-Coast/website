@@ -72,7 +72,7 @@
   window.open = function (url, target, features) {
     const sym = embedded && url && chartSymbol(url);
     if (sym) { window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); return null; }
-    const scr = embedded && url && screenerMsg(url);
+    const scr = embedded && url && (screenerMsg(url) || pageMsg(url));
     if (scr) { post(scr); return null; }
     return realOpen(url, target, features);
   };
@@ -80,7 +80,9 @@
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     const sym = embedded && chartSymbol(a.href);
+    const pg = !sym && embedded && pageMsg(a.href);
     if (sym) { e.preventDefault(); window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); }
+    else if (pg) { e.preventDefault(); e.stopPropagation(); window.parent.postMessage(pg, location.origin); }
     else if (/^https?:/.test(a.href) && new URL(a.href).origin !== location.origin && !a.target) a.target = "_blank";
   }, true);
 
@@ -104,6 +106,21 @@
 
   // Screener button: show TradingView's screener for the panel's market on the page
   const SCREENER_MARKET = { NASDAQ: "america", NYSE: "america", DJI: "america", OSE: "norway", OMXSTO: "sweden", OMXC: "denmark", EPA: "france", AMS: "netherlands", EBR: "belgium", ELI: "portugal", XETR: "germany", SSE: "china" };
+  // Links shown inside the page instead of a new tab ("page" messages; ext = the original site)
+  const BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href).href;
+  function pageMsg(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (/(^|\.)desmos\.com$/.test(u.hostname)) return { tp: "page", url: u.href, title: "Calculator", ext: u.href };
+      if (/(^|\.)wise\.com$/.test(u.hostname) && u.pathname.includes("currency-converter")) return { tp: "page", url: BASE + "fx.html", title: "Currency converter", ext: u.href };
+      if (/(^|\.)finance\.yahoo\.com$/.test(u.hostname) && u.pathname.startsWith("/quote/")) {
+        const tv = (shownSymbol || decodeURIComponent(u.pathname.split("/")[2] || "")).toUpperCase().replace(/^PEPPERSTONE:/, "");
+        return { tp: "page", url: BASE + "overview.html?s=" + encodeURIComponent(tv), title: tv + " · overview", ext: u.href, extLabel: "Open on Yahoo" };
+      }
+    } catch {}
+    return null;
+  }
+
   function screenerMsg(url) {
     try {
       const u = new URL(url, location.href);
