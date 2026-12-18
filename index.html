@@ -193,6 +193,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .small{font-size:13px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
+
+/* Toned-down buttons and badges (softer than solid white) */
+.btn.main{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.btn.main:hover{background:rgba(255,255,255,.26)}
+.btn.home{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.btn.home:hover{background:rgba(255,255,255,.26)}
+.tile .st,.card .st{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 /* Hero clock + release calendar (glass, black/white with a touch of blue) */
 .tc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:16px 18px;border:1px solid rgba(58,139,255,.45);border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 0 14px -8px rgba(58,139,255,.35);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);max-width:440px;justify-self:end;transform:translateY(14px)}
 .tcclock{display:flex;flex-direction:column;align-items:center;gap:6px}
