@@ -230,14 +230,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .tcnote b{color:#8fbcff}
 .tcnote a{color:#fff}
 .tclinks{align-self:stretch;display:flex;flex-direction:column;min-width:0;width:196px;padding-right:22px;margin-right:6px;border-right:1px solid rgba(255,255,255,.14)}
-.tclinks>b{font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.tctabs{display:flex;gap:12px;margin-bottom:6px}
+.tctabs button{background:none;border:0;padding:0 0 2px;cursor:pointer;color:#fff;font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.5;border-bottom:1px solid transparent}
+.tctabs button:hover{opacity:.85}
+.tctabs button.on{opacity:.9;border-bottom-color:#3a8bff}
+.tcl[hidden]{display:none!important}
 .tcl{flex:1;min-height:0;max-height:150px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;padding-right:10px}
 .tcl a{flex:none;display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap}
 .tcl a i{width:6px;height:6px;border-radius:50%;flex:none}
 .tcl a:hover{background:rgba(58,139,255,.22)}
 @media(max-width:960px){.tc{justify-self:start}}
-@media(max-width:1599px){body.tp-on .tc,body.ix-on .tc{grid-template-columns:auto minmax(200px,1fr);row-gap:10px}body.tp-on .tclinks,body.ix-on .tclinks{grid-column:1/-1;width:auto;padding:0 0 4px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14);flex-direction:row;align-items:center;gap:8px}body.tp-on .tclinks>b,body.ix-on .tclinks>b{margin:0}body.tp-on .tcl,body.ix-on .tcl{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;gap:0}body.tp-on .tcl a,body.ix-on .tcl a{padding:3px 6px;font-size:12px}body.tp-on .tc,body.ix-on .tc{padding-top:10px;padding-bottom:12px;max-width:440px}body.tp-on .gmtxt em,body.ix-on .gmtxt em{display:none}body.tp-on .tcclock svg,body.ix-on .tcclock svg{width:96px}body.tp-on .tcgrid .d,body.ix-on .tcgrid .d{padding:4px 0 5px}body.tp-on .tcnote,body.ix-on .tcnote{min-height:0;margin-top:5px!important}}
-@media(min-width:621px) and (max-width:1299px){.tc{grid-template-columns:auto minmax(200px,1fr);row-gap:10px;padding-top:10px;padding-bottom:12px;max-width:440px}.tclinks{grid-column:1/-1;width:auto;padding:0 0 4px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14);flex-direction:row;align-items:center;gap:8px}.tclinks>b{margin:0}.tcl{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;gap:0}.tcl a{padding:3px 6px;font-size:12px}.tcclock svg{width:96px}.tcgrid .d{padding:4px 0 5px}.tcnote{min-height:0;margin-top:5px!important}}
+@media(max-width:1599px){body.tp-on .tc,body.ix-on .tc{grid-template-columns:auto minmax(200px,1fr);row-gap:10px}body.tp-on .tclinks,body.ix-on .tclinks{grid-column:1/-1;width:auto;padding:0 0 4px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14);flex-direction:row;align-items:center;gap:8px}body.tp-on .tctabs,body.ix-on .tctabs{margin:0}body.tp-on .tcl,body.ix-on .tcl{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;gap:0}body.tp-on .tcl a,body.ix-on .tcl a{padding:3px 6px;font-size:12px}body.tp-on .tc,body.ix-on .tc{padding-top:10px;padding-bottom:12px;max-width:440px}body.tp-on .gmtxt em,body.ix-on .gmtxt em{display:none}body.tp-on .tcclock svg,body.ix-on .tcclock svg{width:96px}body.tp-on .tcgrid .d,body.ix-on .tcgrid .d{padding:4px 0 5px}body.tp-on .tcnote,body.ix-on .tcnote{min-height:0;margin-top:5px!important}}
+@media(min-width:621px) and (max-width:1299px){.tc{grid-template-columns:auto minmax(200px,1fr);row-gap:10px;padding-top:10px;padding-bottom:12px;max-width:440px}.tclinks{grid-column:1/-1;width:auto;padding:0 0 4px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14);flex-direction:row;align-items:center;gap:8px}.tctabs{margin:0}.tcl{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;gap:0}.tcl a{padding:3px 6px;font-size:12px}.tcclock svg{width:96px}.tcgrid .d{padding:4px 0 5px}.tcnote{min-height:0;margin-top:5px!important}}
 @media(min-width:961px) and (max-width:1299px){.gmtxt em{display:none}}
 @media(max-width:620px){.tc{grid-template-columns:auto minmax(0,1fr)}.tclinks{grid-column:1/-1;width:auto;padding:0 0 10px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}.tcl{flex-direction:row;flex-wrap:wrap;max-height:none}}
 @media(max-width:420px){.tc{grid-template-columns:1fr;justify-items:center;gap:12px;width:100%}.tccal{width:100%}.tclinks{width:100%}}
@@ -346,12 +350,16 @@ body.ix-on #ixDock{transform:none;visibility:visible}
     <div class="top">
       <h1>Software, games and smart tools <span>from the Norwegian coast</span></h1>
       <div class="tc" aria-label="Clock, store links and release calendar">
-        <div class="tclinks" role="navigation" aria-label="Store links"><b>Stores</b><div class="tcl">
+        <div class="tclinks" role="navigation" aria-label="Store and download links"><div class="tctabs"><button type="button" class="on" data-l="tcStores">Stores</button><button type="button" data-l="tcDl">Downloads</button></div><div class="tcl" id="tcStores">
           <a href="https://ctrader.com/" target="_blank" rel="noopener"><i style="background:#e03a3a"></i>cTrader Store</a>
           <a href="https://www.mql5.com/en/market/mt5" target="_blank" rel="noopener"><i style="background:#3a8bff"></i>MQL5 Market</a>
           <a href="https://ironcoastnorway.itch.io/dark-apex" target="_blank" rel="noopener"><i style="background:#fa5c5c"></i>itch.io</a>
           <a href="https://chromewebstore.google.com/detail/tickerpulse/gkmjemccbpepgajfdlpmnckeahleldid" target="_blank" rel="noopener" title="TickerPulse on the Chrome Web Store"><i style="background:#f5c542"></i>Chrome Web Store</a>
           <a href="https://apps.microsoft.com/" target="_blank" rel="noopener"><i style="background:#2bb24c"></i>Microsoft Store</a>
+        </div><div class="tcl" id="tcDl" hidden>
+          <a href="https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe" rel="noopener" title="Download Tidewise for Windows"><i style="background:#14b8a6"></i>Tidewise</a>
+          <a href="https://ctrader.com/download" target="_blank" rel="noopener"><i style="background:#e03a3a"></i>cTrader Desktop</a>
+          <a href="https://www.metatrader5.com/en/download" target="_blank" rel="noopener"><i style="background:#3a8bff"></i>MT5 Desktop</a>
         </div></div>
         <div class="tcclock">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="rim"/><g id="tcTicks"></g>
@@ -449,6 +457,8 @@ const S=[
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
 window.IC_S=S;
+// Stores / Downloads switch beside the clock
+document.querySelectorAll('.tctabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tctabs button').forEach(x=>{x.classList.toggle('on',x===b);document.getElementById(x.dataset.l).hidden=x!==b})});
 // ----- Hero clock (Stavanger time) and release calendar -----
 // Add releases here: date (YYYY-MM-DD), what happened, optional link (#section or URL)
 const RELEASES=[
