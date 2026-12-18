@@ -188,10 +188,37 @@ body.tp-on #tpDock{transform:none;visibility:visible}
 #tpChart{position:fixed;top:var(--navh);left:0;right:var(--tpw);bottom:0;z-index:29;background:#0e121b;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.4)}
 #tpChart[hidden],#tpDock[hidden]{display:none}
 @media(min-width:1100px){body.tp-on{padding-right:var(--tpw)}#tpDock{top:0}}
+.ixsw .tpdot{background:#2f7bff}
+.ixsw[aria-pressed=true] .knob{background:#2f7bff}
+:root{--ixw:min(270px,86vw)}
+#ixDock{position:fixed;top:var(--navh);right:0;bottom:0;width:var(--ixw);z-index:30;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.25);transform:translateX(100%);transition:transform .25s ease;visibility:hidden}
+body.ix-on #ixDock{transform:none;visibility:visible}
+.ixhead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font:800 15px "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink)}
+.ixhead::before{content:"";width:10px;height:10px;border-radius:2px;background:#2f7bff}
+.ixhead span{flex:1}
+.ixhead button{background:transparent;border:1px solid var(--line);color:var(--soft);border-radius:8px;width:30px;height:30px;cursor:pointer;font:inherit;font-size:13px}
+.ixhead button:hover{background:#2f7bff;border-color:#2f7bff;color:#fff}
+#ixList{flex:1;overflow-y:auto;padding:8px 8px 18px;overscroll-behavior:contain}
+.ixch{margin:2px 0 6px}
+.ixch>a{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.ixch>a i{width:9px;height:9px;border-radius:50%;flex:none}
+.ixch>a small{margin-left:auto;color:var(--soft);font-weight:500;font-size:12px}
+.ixch>a:hover{background:var(--card)}
+.ixch.on>a{background:color-mix(in srgb,#2f7bff 14%,transparent);color:#2f7bff}
+.ixch ul{list-style:none;margin:0 0 0 19px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.ixch li a{display:block;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--soft);font-size:13px;line-height:1.3}
+.ixch li a:hover{color:var(--ink);background:var(--card)}
+.ixch li a em{display:block;font-style:normal;font-size:11px;opacity:.75}
+.ixnew{margin:14px 6px 0;padding:12px;border:1.5px dashed var(--line);border-radius:12px;color:var(--soft);font-size:12.5px;line-height:1.4}
+.ixnew b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+@media(min-width:1100px){body.ix-on{padding-right:var(--ixw)}#ixDock{top:0}}
+@media(max-width:1599px){body.ix-on nav ul{display:none}}
 @media(max-width:1599px){body.tp-on nav ul{display:none}}
 @media(max-width:1099px){#tpChart{right:0;z-index:31}}
 @media(max-width:760px){nav .wrap{column-gap:10px}.tpsw .tpname{display:none}.tpsw{padding:0 6px;gap:6px}}
-@media(max-width:420px){.tpsw .tpdot{display:none}.tpsw{padding:0;border:0;background:transparent}nav .btn.main{padding:0 11px}}
+@media(max-width:1399px){.tpsw .tpname{display:none}.tpsw{padding:0 9px;gap:7px}}
+@media(max-width:420px){.tpsw{padding:0 2px;gap:3px;border:0;background:transparent;min-height:40px}.tpsw .knob{width:30px;height:18px}.tpsw .knob::after{width:12px;height:12px}.tpsw[aria-pressed=true] .knob::after{transform:translateX(12px)}.tpsw .tpdot{width:8px;height:8px}nav .btn.main{padding:0 9px;font-size:14px}nav .btn.home{width:40px}nav .wrap{column-gap:6px}.logo{font-size:16px;gap:6px}.logo svg{width:30px;height:30px}}
+@media(max-width:374px){nav .wrap{column-gap:4px!important}.logo{font-size:15px!important;gap:5px!important}.logo svg{width:28px!important;height:28px!important}nav .btn.main{padding:0 7px!important}}
 </style>
 </head>
 <body>
@@ -208,6 +235,7 @@ body.tp-on #tpDock{transform:none;visibility:visible}
     </ul>
     <a class="btn main" href="#contact">Contact</a>
     <a class="btn home" href="#top" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <button class="tpsw ixsw" id="ixSw" aria-pressed="false" title="Show or hide the index of all projects"><span class="tpdot"></span><span class="tpname">Index</span><span class="knob"></span></button>
     <button class="tpsw" id="tpSw" aria-pressed="false" title="Show or hide the TickerPulse market panel"><span class="tpdot"></span><span class="tpname">TickerPulse</span><span class="knob"></span></button>
   </div>
 </nav>
@@ -305,6 +333,7 @@ const S=[
  {n:'Weekly notes',s:'Coming soon',d:'Short write-ups on stocks, sectors and market trends, with the charts behind them.',f:['Ideas and screens, not personal advice','Every idea shows its reasoning']}
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
+window.IC_S=S;
 const B=S.slice();{const g=B.findIndex(c=>c.id==='games'),t=B.findIndex(c=>c.id==='tips');[B[g],B[t]]=[B[t],B[g]]}
 document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
 const order=['software','games','trading','extensions','android','smarthome','tips'];
@@ -313,7 +342,7 @@ return `<div class="pick" aria-label="${c.short} pictures"><img class="pbig" src
 document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
 <section class="sec band" id="${c.id}"><div class="wrap">
  <div><span class="dot" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[c.id]}</svg></span><h2>${c.t}</h2><p class="lede">${c.lede}</p>${c.deco?`<img class="deco" src="${c.g[0]}" alt="" loading="lazy">`:''}</div>
- <div class="cards${c.pair?' pair':''}">${c.items.map(p=>`<article class="card${p.side?' side':''}">${p.side?'<div class="cbody">':''}<span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<div class="act"><a class="btn main" href="${p.a}">${p.al||'Download for Windows'}</a>${p.b?`<a class="btn" href="${p.b}">${p.bl}</a>`:''}${p.pics?`<button type="button" class="pthumb" data-name="${p.n}" data-pics="${p.pics.join('|')}" aria-label="See pictures of ${p.n}"><img src="${p.pics[0]}" alt=""><span>${p.pics.length}</span></button>`:''}</div><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}${p.side?`</div><button type="button" class="pthumb sidepic" data-name="${p.n}" data-pics="${[p.side].concat(p.pics||[]).join('|')}" aria-label="See the full ${p.n}"><img src="${p.side}" alt="${p.n} in cTrader"></button>`:''}</article>`).join('')}</div>
+ <div class="cards${c.pair?' pair':''}">${c.items.map(p=>`<article class="card${p.side?' side':''}" id="p-${p.n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${p.side?'<div class="cbody">':''}<span class="tag${p.live?' live':''}">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<div class="act"><a class="btn main" href="${p.a}">${p.al||'Download for Windows'}</a>${p.b?`<a class="btn" href="${p.b}">${p.bl}</a>`:''}${p.pics?`<button type="button" class="pthumb" data-name="${p.n}" data-pics="${p.pics.join('|')}" aria-label="See pictures of ${p.n}"><img src="${p.pics[0]}" alt=""><span>${p.pics.length}</span></button>`:''}</div><span class="small">${p.an||'For Windows · <a href="https://github.com/Iron-Coast/Tidewise/releases">Release notes</a>'}</span>`:''}${p.side?`</div><button type="button" class="pthumb sidepic" data-name="${p.n}" data-pics="${[p.side].concat(p.pics||[]).join('|')}" aria-label="See the full ${p.n}"><img src="${p.side}" alt="${p.n} in cTrader"></button>`:''}</article>`).join('')}</div>
  ${c.note?`<p class="note">${c.note}</p>`:''}${pickHtml(c)}${c.g&&c.id!=='games'&&!c.deco?`<div class="gal">${c.g.map((u,i)=>`<img ${i?'':`class="hero-shot${c.id==='games'?'':' natural'}" `}src="${u}" alt="${c.short} screenshot" loading="lazy">`).join('')}</div>`:''}
 </div></section>`).join('');
 const rmm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -339,6 +368,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
 <!-- Cloudflare Web Analytics (skipped on the owner's own browsers: open the site once with ?me to switch off, ?me=off to switch back on) -->
 <script>(function(){var k='icNoStats',q=new URLSearchParams(location.search);try{if(q.has('me')){if(q.get('me')==='off'){localStorage.removeItem(k);alert('Your visits are counted again on this browser.')}else{localStorage.setItem(k,'1');alert('Your visits are no longer counted on this browser.')}history.replaceState(null,'',location.pathname+location.hash)}if(localStorage.getItem(k))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cb4d9fab015a4445b428f68bdfe91020"}');document.body.appendChild(s)})()</script>
 <!-- End Cloudflare Web Analytics -->
+<aside id="ixDock" aria-label="Index of projects"><div class="ixhead"><span>Index</span><button type="button" id="ixOff" title="Close the index">✕</button></div><div id="ixList" role="navigation" aria-label="Projects"></div></aside>
 <aside id="tpDock" aria-label="TickerPulse panel">
   <div class="tpbar"><b>TickerPulse</b><a href="/tickerpulse/" target="_blank" rel="noopener" title="Open TickerPulse as its own page">Pop out ↗</a><button type="button" id="tpOff" title="Close the panel">✕</button></div>
   <iframe id="tpFrame" title="TickerPulse panel"></iframe>
@@ -385,7 +415,35 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
     $("tpChartF").src=base+(d.crypto?"crypto-mkt-screener/":"screener/")+"?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));
     $("tpChart").hidden=false;
   }
-  $("tpSw").onclick=()=>on(!body.classList.contains("tp-on"));
+  $("tpSw").onclick=()=>{const v=!body.classList.contains("tp-on");if(v)ixOn(false);on(v)};
+  // ----- Index panel: chapters and projects, built from the same list as the page -----
+  const IXK="ic:index";
+  function ixOn(v){
+    body.classList.toggle("ix-on",v);$("ixSw").setAttribute("aria-pressed",v);
+    try{localStorage.setItem(IXK,v?"1":"0")}catch(e){}
+  }
+  $("ixSw").onclick=()=>{const v=!body.classList.contains("ix-on");if(v)on(false);ixOn(v)};
+  $("ixOff").onclick=()=>ixOn(false);
+  const IXNAME={trading:"Trading robots & indicators",software:"Windows software",android:"Android apps",games:"Games",extensions:"Browser extensions",smarthome:"Smart home",tips:"Market notes"};
+  const IXORDER=["trading","software","android","games","extensions","smarthome","tips"];
+  const S=window.IC_S||[];
+  const chs=IXORDER.map(id=>S.find(c=>c.id===id)).filter(Boolean).concat(S.filter(c=>!IXORDER.includes(c.id)));
+  $("ixList").innerHTML=chs.map(c=>`<div class="ixch" data-id="${c.id}"><a href="#${c.id}"><i style="background:${c.col}"></i>${IXNAME[c.id]||c.t}<small>${c.items.length}</small></a><ul>${c.items.map(p=>`<li><a href="#p-${p.n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}">${p.n}<em>${p.s}</em></a></li>`).join("")}</ul></div>`).join("")
+    +`<div class="ixnew"><b>More on the way</b>New projects show up here as they launch.</div>`;
+  $("ixList").addEventListener("click",e=>{if(e.target.closest("a")&&innerWidth<1100)ixOn(false)});
+  const ixSecs=chs.map(c=>document.getElementById(c.id)).filter(Boolean).sort((a,b)=>a.offsetTop-b.offsetTop);
+  let ixT=0,ixLast="";
+  function ixSpy(){ixT=0;
+    const y=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||71)+140;
+    let cur="";for(const sec of ixSecs)if(sec.getBoundingClientRect().top<=y)cur=sec.id;
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4&&ixSecs.length)cur=ixSecs[ixSecs.length-1].id;
+    if(cur===ixLast)return;ixLast=cur;
+    for(const d of document.querySelectorAll(".ixch"))d.classList.toggle("on",d.dataset.id===cur);
+    const on=document.querySelector(".ixch.on");if(on&&body.classList.contains("ix-on")){const L=$("ixList"),r=on.getBoundingClientRect(),lr=L.getBoundingClientRect();if(r.top<lr.top||r.bottom>lr.bottom)L.scrollTo({top:on.offsetTop-L.offsetTop-8,behavior:"smooth"})}
+  }
+  addEventListener("scroll",()=>{if(!ixT)ixT=setTimeout(ixSpy,60)},{passive:true});
+  addEventListener("resize",ixSpy);ixSpy();
+  try{if(localStorage.getItem(IXK)==="1"&&!body.classList.contains("tp-on"))ixOn(true)}catch(e){}
   $("tpOff").onclick=()=>on(false);
   $("tpChartX").onclick=()=>{$("tpChart").hidden=true};
   addEventListener("message",e=>{
