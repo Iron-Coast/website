@@ -201,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .btn.home:hover{background:rgba(255,255,255,.26)}
 .tile .st,.card .st{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 /* Hero clock + release calendar (glass, black/white with a touch of blue) */
-.tc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:16px 18px;border:1px solid rgba(58,139,255,.45);border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 0 14px -8px rgba(58,139,255,.35);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);max-width:440px;justify-self:end;transform:translateY(14px)}
+.tc{display:grid;grid-template-columns:auto auto minmax(200px,1fr);gap:22px;align-items:center;padding:16px 18px;border:1px solid rgba(58,139,255,.45);border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 0 14px -8px rgba(58,139,255,.35);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);max-width:600px;justify-self:end;transform:translateY(14px)}
 .tcclock{display:flex;flex-direction:column;align-items:center;gap:6px}
 .tcclock svg{width:clamp(104px,8vw,132px);height:auto;overflow:visible}
 .tcclock .rim{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.4}
@@ -229,8 +229,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .tcnote{margin:8px 0 0!important;font-size:12px!important;line-height:1.35;min-height:2.7em;opacity:.92;font-weight:500!important}
 .tcnote b{color:#8fbcff}
 .tcnote a{color:#fff}
+.tclinks{align-self:stretch;display:flex;flex-direction:column;min-width:0;width:158px;padding-right:14px;border-right:1px solid rgba(255,255,255,.14)}
+.tclinks>b{font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.tcl{flex:1;min-height:0;max-height:150px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.tcl a{flex:none;display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tcl a i{width:6px;height:6px;border-radius:50%;flex:none}
+.tcl a:hover{background:rgba(58,139,255,.22)}
 @media(max-width:960px){.tc{justify-self:start}}
-@media(max-width:420px){.tc{grid-template-columns:1fr;justify-items:center;gap:12px;width:100%}.tccal{width:100%}}
+@media(max-width:1599px){body.tp-on .tc,body.ix-on .tc{grid-template-columns:auto minmax(200px,1fr);row-gap:10px}body.tp-on .tclinks,body.ix-on .tclinks{grid-column:1/-1;width:auto;padding:0 0 4px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14);flex-direction:row;align-items:center;gap:8px}body.tp-on .tclinks>b,body.ix-on .tclinks>b{margin:0}body.tp-on .tcl,body.ix-on .tcl{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;gap:0}body.tp-on .tcl a,body.ix-on .tcl a{padding:3px 6px;font-size:12px}body.tp-on .tc,body.ix-on .tc{padding-top:10px;padding-bottom:12px}body.tp-on .gmtxt em,body.ix-on .gmtxt em{display:none}body.tp-on .tcclock svg,body.ix-on .tcclock svg{width:96px}body.tp-on .tcgrid .d,body.ix-on .tcgrid .d{padding:4px 0 5px}body.tp-on .tcnote,body.ix-on .tcnote{min-height:0;margin-top:5px!important}}
+@media(min-width:621px) and (max-width:1299px){.tc{grid-template-columns:auto minmax(200px,1fr);row-gap:10px;padding-top:10px;padding-bottom:12px}.tclinks{grid-column:1/-1;width:auto;padding:0 0 4px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14);flex-direction:row;align-items:center;gap:8px}.tclinks>b{margin:0}.tcl{flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none;gap:0}.tcl a{padding:3px 6px;font-size:12px}.tcclock svg{width:96px}.tcgrid .d{padding:4px 0 5px}.tcnote{min-height:0;margin-top:5px!important}}
+@media(min-width:961px) and (max-width:1299px){.gmtxt em{display:none}}
+@media(max-width:620px){.tc{grid-template-columns:auto minmax(0,1fr)}.tclinks{grid-column:1/-1;width:auto;padding:0 0 10px;border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}.tcl{flex-direction:row;flex-wrap:wrap;max-height:none}}
+@media(max-width:420px){.tc{grid-template-columns:1fr;justify-items:center;gap:12px;width:100%}.tccal{width:100%}.tclinks{width:100%}}
 /* Laptop/desktop: title smaller and the whole overview (all main pictures) fits in one screen */
 @media(min-width:961px) and (min-height:640px){
 .hero{padding-top:clamp(14px,2.2vh,28px);padding-bottom:16px}
@@ -335,7 +345,14 @@ body.ix-on #ixDock{transform:none;visibility:visible}
   <div class="wrap">
     <div class="top">
       <h1>Software, games and smart tools <span>from the Norwegian coast</span></h1>
-      <div class="tc" aria-label="Clock and release calendar">
+      <div class="tc" aria-label="Clock, store links and release calendar">
+        <div class="tclinks" role="navigation" aria-label="Store links"><b>Stores</b><div class="tcl">
+          <a href="https://ctrader.com/" target="_blank" rel="noopener"><i style="background:#e03a3a"></i>cTrader Store</a>
+          <a href="https://www.mql5.com/en/market/mt5" target="_blank" rel="noopener"><i style="background:#3a8bff"></i>MQL5 Market</a>
+          <a href="https://ironcoastnorway.itch.io/" target="_blank" rel="noopener"><i style="background:#fa5c5c"></i>itch.io</a>
+          <a href="https://chromewebstore.google.com/" target="_blank" rel="noopener"><i style="background:#f5c542"></i>Chrome Web Store</a>
+          <a href="https://apps.microsoft.com/" target="_blank" rel="noopener"><i style="background:#2bb24c"></i>Microsoft Store</a>
+        </div></div>
         <div class="tcclock">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" class="rim"/><g id="tcTicks"></g>
             <line id="tcH" x1="60" y1="60" x2="60" y2="32" class="h"/><line id="tcM" x1="60" y1="60" x2="60" y2="17" class="m"/><line id="tcS" x1="60" y1="68" x2="60" y2="12" class="s"/><circle cx="60" cy="60" r="3" class="hub"/></svg>
