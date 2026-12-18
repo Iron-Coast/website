@@ -367,7 +367,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
     $("tpSym").textContent=sym;
     const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Etc/UTC";
     const cfg={autosize:true,symbol:sym,interval:"D",timezone:tz,theme:"dark",style:"1",locale:"en",backgroundColor:"#0e121b",gridColor:"rgba(42,46,57,0.4)",allow_symbol_change:true,save_image:false,withdateranges:true,support_host:"https://www.tradingview.com"};
-    $("tpChartF").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en#"+encodeURIComponent(JSON.stringify(cfg));
+    $("tpChartF").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));
     $("tpChart").hidden=false;
   }
   function screener(d){mode="screener";
@@ -375,7 +375,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
     const cfg=d.crypto?{width:"100%",height:"100%",defaultColumn:"overview",screener_type:"crypto_mkt",displayCurrency:"USD",colorTheme:"dark",locale:"en",isTransparent:false}
       :{width:"100%",height:"100%",defaultColumn:"overview",defaultScreen:"general",market:d.market||"america",showToolbar:true,colorTheme:"dark",locale:"en",isTransparent:false};
     $("tpSym").textContent=d.crypto?"Crypto screener":"Screener · "+(d.market||"america").replace(/^./,c=>c.toUpperCase());
-    $("tpChartF").src=base+(d.crypto?"crypto-mkt-screener/":"screener/")+"?locale=en#"+encodeURIComponent(JSON.stringify(cfg));
+    $("tpChartF").src=base+(d.crypto?"crypto-mkt-screener/":"screener/")+"?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));
     $("tpChart").hidden=false;
   }
   $("tpSw").onclick=()=>on(!body.classList.contains("tp-on"));
