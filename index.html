@@ -200,6 +200,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 .btn.home{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .btn.home:hover{background:rgba(255,255,255,.26)}
 .tile .st,.card .st{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+#dlTide{border:1px solid rgba(58,139,255,.45);border-radius:18px;padding:20px 22px;max-width:min(420px,90vw);background:rgba(15,22,38,.92);color:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#dlTide::backdrop{background:rgba(0,0,0,.45)}
+#dlTide h3{margin:0 0 8px;font:800 19px "Plus Jakarta Sans",Inter,sans-serif}
+#dlTide p{margin:0 0 16px;font-size:14px;line-height:1.45;opacity:.85}
+#dlTide .dlbtns{display:flex;flex-wrap:wrap;gap:8px}
+#dlTide .dlbtns a,#dlTide .dlbtns button{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff}
+#dlTide .dlbtns .dlgo{background:#2f7bff;border-color:#2f7bff}
+#dlTide .dlbtns a:hover,#dlTide .dlbtns button:hover{filter:brightness(1.15)}
 /* Hero clock + release calendar (glass, black/white with a touch of blue) */
 .tc{display:grid;grid-template-columns:auto auto minmax(200px,1fr);gap:22px;align-items:center;padding:16px 18px;border:1px solid rgba(58,139,255,.45);border-radius:22px;background:rgba(255,255,255,.04);box-shadow:0 0 14px -8px rgba(58,139,255,.35);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);max-width:660px;justify-self:end;transform:translateY(14px)}
 .tcclock{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -357,7 +366,7 @@ body.ix-on #ixDock{transform:none;visibility:visible}
           <a href="https://chromewebstore.google.com/detail/tickerpulse/gkmjemccbpepgajfdlpmnckeahleldid" target="_blank" rel="noopener" title="TickerPulse on the Chrome Web Store"><i style="background:#f5c542"></i>Chrome Web Store</a>
           <a href="https://apps.microsoft.com/" target="_blank" rel="noopener"><i style="background:#2bb24c"></i>Microsoft Store</a>
         </div><div class="tcl" id="tcDl" hidden>
-          <a href="https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe" rel="noopener" title="Download Tidewise for Windows"><i style="background:#14b8a6"></i>Tidewise</a>
+          <a href="#p-tidewise" id="tcTide" title="Download Tidewise for Windows"><i style="background:#14b8a6"></i>Tidewise</a>
           <a href="https://ctrader.com/download" target="_blank" rel="noopener"><i style="background:#e03a3a"></i>cTrader Desktop</a>
           <a href="https://www.metatrader5.com/en/download" target="_blank" rel="noopener"><i style="background:#3a8bff"></i>MT5 Desktop</a>
         </div></div>
@@ -457,6 +466,10 @@ const S=[
 ],note:'Market notes are general information and personal opinions, not investment advice. Trading carries a high risk of losing money; do your own research.'}
 ];
 window.IC_S=S;
+// Tidewise in Downloads: ask first (Download / Read more / Cancel)
+document.addEventListener('click',e=>{const d=document.getElementById('dlTide');if(!d||!d.showModal)return;
+ if(e.target.closest('#tcTide')){e.preventDefault();d.showModal();return}
+ if(e.target===d||e.target.closest('#dlTide a'))d.close()});
 // Stores / Downloads switch beside the clock
 document.querySelectorAll('.tctabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tctabs button').forEach(x=>{x.classList.toggle('on',x===b);document.getElementById(x.dataset.l).hidden=x!==b})});
 // ----- Hero clock (Stavanger time) and release calendar -----
@@ -531,6 +544,11 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
 <!-- Cloudflare Web Analytics (skipped on the owner's own browsers: open the site once with ?me to switch off, ?me=off to switch back on) -->
 <script>(function(){var k='icNoStats',q=new URLSearchParams(location.search);try{if(q.has('me')){if(q.get('me')==='off'){localStorage.removeItem(k);alert('Your visits are counted again on this browser.')}else{localStorage.setItem(k,'1');alert('Your visits are no longer counted on this browser.')}history.replaceState(null,'',location.pathname+location.hash)}if(localStorage.getItem(k))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "cb4d9fab015a4445b428f68bdfe91020"}');document.body.appendChild(s)})()</script>
 <!-- End Cloudflare Web Analytics -->
+<dialog id="dlTide" aria-labelledby="dlTideH"><form method="dialog">
+  <h3 id="dlTideH">Download Tidewise?</h3>
+  <p>Tidewise, the screenshot tool for Windows: screenshots, screen recording, video and PDF tools in one app.</p>
+  <div class="dlbtns"><a class="dlgo" href="https://github.com/Iron-Coast/Tidewise/releases/latest/download/Tidewise-Setup.exe" rel="noopener">Download</a><a class="dlmore" href="#p-tidewise">Read more first</a><button value="cancel">Cancel</button></div>
+</form></dialog>
 <aside id="ixDock" aria-label="Index of projects"><div class="ixhead"><span>Index</span><button type="button" id="ixOff" title="Close the index">✕</button></div><div id="ixList" role="navigation" aria-label="Projects"></div></aside>
 <aside id="tpDock" aria-label="TickerPulse panel">
   <div class="tpbar"><b>TickerPulse</b><a href="/tickerpulse/" target="_blank" rel="noopener" title="Open TickerPulse as its own page">Pop out ↗</a><button type="button" id="tpOff" title="Close the panel">✕</button></div>
