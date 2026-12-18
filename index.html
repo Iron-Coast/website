@@ -228,9 +228,9 @@ body.ix-on #ixDock{transform:none;visibility:visible}
     <ul>
       <li><a href="#trading">Trading</a></li>
       <li><a href="#software">Software</a></li>
+      <li><a href="#android">Android</a></li>
       <li><a href="#games">Games</a></li>
       <li><a href="#extensions">Extensions</a></li>
-      <li><a href="#android">Android</a></li>
       <li><a href="#smarthome">Smart home</a></li>
     </ul>
     <a class="btn main" href="#contact">Contact</a>
@@ -336,7 +336,7 @@ const S=[
 window.IC_S=S;
 const B=S.slice();{const g=B.findIndex(c=>c.id==='games'),t=B.findIndex(c=>c.id==='tips');[B[g],B[t]]=[B[t],B[g]]}
 document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
-const order=['trading','software','games','extensions','android','smarthome','tips'];
+const order=['trading','software','android','games','extensions','smarthome','tips']; // same order as the Index panel
 const pickHtml=c=>{const L=c.slides||(c.id==='games'&&c.g?c.g.map(u=>[u,'']):null);if(!L)return '';
 return `<div class="pick" aria-label="${c.short} pictures"><img class="pbig" src="${L[0][0]}" alt="${L[0][1]||c.short+' picture 1'}"><p class="cap">${L[0][1]}</p><div class="thumbs">${L.map((x,i)=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${x[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>`};
 document.getElementById('sections').innerHTML=order.map(id=>S.find(c=>c.id===id)).map(c=>`
