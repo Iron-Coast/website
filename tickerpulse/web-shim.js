@@ -18,6 +18,10 @@
       const url = typeof input === "string" ? input : input && input.url;
       if (url) {
         const u = new URL(url, location.href);
+        // Google News blocks Cloudflare's servers: answer "no articles" at once so the panel uses Yahoo news
+        if (u.hostname === "news.google.com" && PROXY === LIVE) {
+          return Promise.resolve(new Response("<rss><channel></channel></rss>", { status: 200, headers: { "Content-Type": "application/rss+xml" } }));
+        }
         if (PROXIED.includes(u.hostname)) {
           return realFetch(PROXY + "?u=" + encodeURIComponent(u.href), { method: "GET" });
         }
