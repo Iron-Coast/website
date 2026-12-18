@@ -6327,9 +6327,28 @@ if (parsedArticles.length === 0) {
     }
     
     parsedArticles = await fetchYahooNews(yahooSym, rawTicker);
+    // Web: Yahoo has no news by symbol for most non-US tickers, but does by company name
+    if (parsedArticles.length === 0 && dynamicFullName && dynamicFullName.toLowerCase() !== rawTicker.toLowerCase()) {
+      parsedArticles = await fetchYahooNewsByName(dynamicFullName, rawTicker);
+    }
   }
 
   return parsedArticles.sort((a, b) => b.datetime - a.datetime).slice(0, MAX_ARTICLES_PRO);
+}
+
+async function fetchYahooNewsByName(fullName, rawTicker) {
+  const plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ø/gi, "o").replace(/æ/gi, "ae");
+  const short = fullName.replace(/\(publ\)/gi, "").replace(/[,.]/g, " ")
+    .replace(/\s+(ASA|AS|AB|A\/S|Oyj|Abp|plc|PLC|Ltd|Limited|Inc|Corp|Corporation|SA|S\.A|NV|N\.V|AG|SE|SpA|Holding|Holdings|Group|Co)\b/g, " ").replace(/\s+/g, " ").trim();
+  const tries = [...new Set([fullName, plain(fullName), short, plain(short)])];
+  const key = plain(short.split(" ")[0]).toLowerCase();
+  for (const q of tries) {
+    const found = await fetchYahooNews(q, rawTicker);
+    if (!found.length) continue;
+    const match = found.filter(a => plain(a.headline).toLowerCase().includes(key) || a.headline.includes(rawTicker));
+    return match.length ? match : found;
+  }
+  return [];
 }
 
 async function fetchYahooNews(yahooSym, rawTicker) {
