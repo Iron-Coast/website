@@ -522,7 +522,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
   let loaded=false,mode="",shown="";
   const OWN_SCR=["norway","sweden"]; // TradingView will not show these in its embedded screener
   function on(v){
-    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html?v=20261218g";loaded=true}
+    if(v&&!loaded){$("tpFrame").src="/tickerpulse/panel.html?v=20261218h";loaded=true}
     body.classList.toggle("tp-on",v);$("tpSw").setAttribute("aria-pressed",v);
     if(!v)$("tpChart").hidden=true;
     try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}

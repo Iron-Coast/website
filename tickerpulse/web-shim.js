@@ -80,7 +80,7 @@
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a) return;
     const sym = embedded && chartSymbol(a.href);
-    const pg = !sym && embedded && pageMsg(a.href);
+    const pg = !sym && embedded && pageMsg(a.href, a.id === "stock-tip-symbol");
     if (sym) { e.preventDefault(); window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); }
     else if (pg) { e.preventDefault(); e.stopPropagation(); window.parent.postMessage(pg, location.origin); }
     else if (/^https?:/.test(a.href) && new URL(a.href).origin !== location.origin && !a.target) a.target = "_blank";
@@ -94,12 +94,16 @@
   };
   const post = msg => window.parent.postMessage(msg, location.origin);
 
-  // Clicking the panel's own chart (a click, not a drag) opens the big chart on the page
+  // Double-clicking the panel's own chart (two quick clicks, not a drag) opens the big chart on the page
   if (embedded) {
-    let down = null;
+    let down = null, lastUp = 0;
     document.addEventListener("pointerdown", e => { down = e.target.closest && e.target.closest("#tradingview-widget-container") ? [e.clientX, e.clientY] : null; }, true);
     document.addEventListener("pointerup", e => {
-      if (down && Math.abs(e.clientX - down[0]) < 6 && Math.abs(e.clientY - down[1]) < 6 && shownSymbol) post({ tp: "chart", symbol: shownSymbol });
+      if (down && Math.abs(e.clientX - down[0]) < 6 && Math.abs(e.clientY - down[1]) < 6) {
+        const now = Date.now();
+        if (now - lastUp < 450 && shownSymbol) { post({ tp: "chart", symbol: shownSymbol }); lastUp = 0; }
+        else lastUp = now;
+      } else lastUp = 0;
       down = null;
     }, true);
   }
@@ -108,13 +112,17 @@
   const SCREENER_MARKET = { NASDAQ: "america", NYSE: "america", DJI: "america", OSE: "norway", OMXSTO: "sweden", OMXC: "denmark", EPA: "france", AMS: "netherlands", EBR: "belgium", ELI: "portugal", XETR: "germany", SSE: "china" };
   // Links shown inside the page instead of a new tab ("page" messages; ext = the original site)
   const BASE = new URL(".", document.currentScript ? document.currentScript.src : location.href).href;
-  function pageMsg(url) {
+  // Yahoo symbol (EQNR.OL) -> TradingView symbol (OSL:EQNR) for the overview page
+  const YSUF = { OL: "OSL", ST: "OMXSTO", CO: "OMXCOP", DE: "XETR", PA: "EURONEXT", AS: "EURONEXT", BR: "EURONEXT", LS: "EURONEXT", SS: "SSE" };
+  const yahooToTv = y => { const m = /^(.+)\.([A-Z]{1,3})$/.exec(y); return m && YSUF[m[2]] ? YSUF[m[2]] + ":" + m[1] : y; };
+  function pageMsg(url, ownSymbol) {
     try {
       const u = new URL(url, location.href);
       if (/(^|\.)desmos\.com$/.test(u.hostname)) return { tp: "page", url: u.href, title: "Calculator", ext: u.href, dark: true };
       if (/(^|\.)wise\.com$/.test(u.hostname) && u.pathname.includes("currency-converter")) return { tp: "page", url: BASE + "fx.html", title: "Currency converter", ext: u.href };
       if (/(^|\.)finance\.yahoo\.com$/.test(u.hostname) && u.pathname.startsWith("/quote/")) {
-        const tv = (shownSymbol || decodeURIComponent(u.pathname.split("/")[2] || "")).toUpperCase().replace(/^PEPPERSTONE:/, "");
+        const linkSym = decodeURIComponent(u.pathname.split("/")[2] || "").toUpperCase();
+        const tv = (ownSymbol && linkSym ? yahooToTv(linkSym) : (shownSymbol || linkSym)).toUpperCase().replace(/^PEPPERSTONE:/, "");
         return { tp: "page", url: BASE + "overview.html?s=" + encodeURIComponent(tv), title: tv + " · overview", ext: u.href, extLabel: "Open on Yahoo" };
       }
     } catch {}
