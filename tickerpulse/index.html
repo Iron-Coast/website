@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TickerPulse – Web</title>
+<link rel="icon" href="icons/icon-web.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0e121b;--line:#262c3a;--ink:#d1d4dc;--soft:#8b93a7;--red:#e53935;--pw:540px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+header{height:48px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.brand i{width:12px;height:12px;background:var(--red);border-radius:2px}
+.sym{color:var(--soft);font-size:13px}
+.sym b{color:var(--ink)}
+.grow{flex:1}
+form.go{display:flex;gap:6px}
+form.go input{width:150px;background:#161b26;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 9px;font:inherit}
+form.go button,.sw{background:#161b26;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+.sw{display:flex;align-items:center;gap:8px}
+.sw .knob{width:34px;height:18px;border-radius:99px;background:#3a4152;position:relative;transition:background .2s}
+.sw .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-pressed="true"] .knob{background:var(--red)}
+.sw[aria-pressed="true"] .knob::after{transform:translateX(16px)}
+.back{color:var(--soft);text-decoration:none;font-size:13px}
+.back:hover{color:var(--ink)}
+main{position:absolute;top:48px;left:0;right:0;bottom:0;display:flex}
+#chart{flex:1;min-width:0;border:0;background:var(--bg)}
+#panel{width:var(--pw);flex:0 0 var(--pw);border:0;border-left:1px solid var(--line);background:#131722;transition:margin-right .25s ease}
+body.off #panel{margin-right:calc(-1 * var(--pw) - 1px)}
+.tab{position:absolute;top:50%;right:var(--pw);transform:translateY(-50%);width:18px;height:64px;border:1px solid var(--line);border-right:0;border-radius:8px 0 0 8px;background:#161b26;color:var(--soft);cursor:pointer;padding:0;transition:right .25s ease;z-index:2}
+body.off .tab{right:0}
+.tab:hover{color:#fff;background:var(--red)}
+.pro{background:#2a2410;border:1px solid #6b5a1c;color:#f5c542;border-radius:6px;padding:6px 11px;font:inherit;font-weight:600;cursor:pointer}
+.pro.on{background:#13261b;border-color:#1f6b3d;color:#4cd08a}
+dialog#acct{border:1px solid var(--line);border-radius:14px;background:#131722;color:var(--ink);padding:0;width:min(420px,92vw)}
+dialog#acct::backdrop{background:rgba(0,0,0,.6)}
+#acct .in{padding:22px 22px 18px}
+#acct h2{margin:0 0 6px;font-size:19px}
+#acct p{margin:6px 0;color:var(--soft)}
+#acct ul{margin:10px 0 14px;padding-left:18px;color:var(--ink)}
+#acct li{margin:3px 0}
+#acct input{width:100%;margin:8px 0;background:#0e121b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 11px;font:inherit}
+#acct input.code{font-size:22px;letter-spacing:6px;text-align:center}
+#acct .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#acct button.b{flex:1;border:0;border-radius:8px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--red);color:#fff}
+#acct button.b.alt{background:#232837;color:var(--ink)}
+#acct button.b:disabled{opacity:.6;cursor:wait}
+#acct a.lk{color:#6ea8ff;cursor:pointer;text-decoration:none;font-size:13px}
+#acct .msg{min-height:18px;font-size:13px;color:#ff8a80;margin-top:8px}
+#acct .msg.ok{color:#4cd08a}
+#acct .x{float:right;background:none;border:0;color:var(--soft);font-size:20px;cursor:pointer;margin:-6px -6px 0 0}
+#acct .fine{font-size:12px;color:#6c7486;margin-top:12px}
+@media(max-width:820px){:root{--pw:100vw}.sym,.back{display:none}form.go input{width:110px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>TickerPulse</div>
+  <span class="sym">Chart: <b id="symName">NASDAQ:AAPL</b></span>
+  <span class="grow"></span>
+  <form class="go" id="go"><input id="q" placeholder="Symbol, e.g. NVDA" aria-label="Show symbol in chart"><button>Show</button></form>
+  <button class="pro" id="proBtn" hidden>★ Get PRO</button>
+  <button class="sw" id="sw" aria-pressed="true" title="Show or hide the TickerPulse panel">Panel <span class="knob"></span></button>
+  <a class="back" href="https://ironcoast.no/#extensions">Iron Coast</a>
+</header>
+<main>
+  <iframe id="chart" title="Chart" allowfullscreen></iframe>
+  <button class="tab" id="tab" aria-label="Show or hide the panel">⋮</button>
+  <iframe id="panel" title="TickerPulse panel"></iframe>
+</main>
+<dialog id="acct" aria-label="TickerPulse PRO"><div class="in">
+  <button class="x" id="acctX" aria-label="Close">×</button>
+  <section data-v="buy">
+    <h2>TickerPulse PRO</h2>
+    <p><b style="color:var(--ink)">€14.99 a year</b> · cancel any time</p>
+    <ul><li>All news, not just the first few</li><li>Momentum Scan, Movers and Screener in full</li><li>Custom API endpoints</li><li>Works in any browser where you sign in</li></ul>
+    <input id="buyEmail" type="email" placeholder="Your e-mail (for receipts and sign-in)" autocomplete="email">
+    <div class="row"><button class="b" id="buyGo">Continue to secure payment</button></div>
+    <div class="msg" id="buyMsg"></div>
+    <a class="lk" data-to="signin">Already PRO? Sign in with an e-mail code</a>
+    <p class="fine">Payment by Stripe. Iron Coast never sees your card. Market data is for information only, not investment advice.</p>
+  </section>
+  <section data-v="signin" hidden>
+    <h2>Sign in</h2>
+    <p>Type the e-mail you paid with. We'll send you a 6-digit code.</p>
+    <input id="inEmail" type="email" placeholder="you@example.com" autocomplete="email">
+    <div class="row"><button class="b" id="sendCode">Send code</button></div>
+    <div id="codeBox" hidden>
+      <input id="inCode" class="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+      <div class="row"><button class="b" id="verify">Sign in</button></div>
+    </div>
+    <div class="msg" id="inMsg"></div>
+    <a class="lk" data-to="buy">Not PRO yet? Get PRO</a>
+  </section>
+  <section data-v="me" hidden>
+    <h2>TickerPulse PRO ✓</h2>
+    <p id="meText"></p>
+    <div class="row"><button class="b alt" id="manage">Manage or cancel subscription</button><button class="b alt" id="signout">Sign out</button></div>
+    <div class="msg" id="meMsg"></div>
+  </section>
+</div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Etc/UTC";
+function showChart(symbol){
+  symbol=(symbol||"").trim().toUpperCase(); if(!symbol)return;
+  // The panel links to broker feeds (PEPPERSTONE:) that the free chart widget cannot show
+  const fix={"PEPPERSTONE:NATGAS":"NYMEX:NG1!","PEPPERSTONE:COPPER":"COMEX:HG1!"};
+  symbol=fix[symbol]||symbol.replace(/^PEPPERSTONE:/,"");
+  localStorage.setItem("tp:webChart",symbol);
+  $("symName").textContent=symbol;
+  const cfg={autosize:true,symbol,interval:"D",timezone:tz,theme:"dark",style:"1",locale:"en",backgroundColor:"#0e121b",gridColor:"rgba(42,46,57,0.4)",allow_symbol_change:true,save_image:false,hide_side_toolbar:false,withdateranges:true,support_host:"https://www.tradingview.com"};
+  $("chart").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en#"+encodeURIComponent(JSON.stringify(cfg));
+}
+function setPanel(on){
+  document.body.classList.toggle("off",!on);
+  $("sw").setAttribute("aria-pressed",on);
+  localStorage.setItem("tp:webPanel",on?"1":"0");
+}
+$("sw").onclick=()=>setPanel(document.body.classList.contains("off"));
+$("tab").onclick=$("sw").onclick;
+$("go").onsubmit=e=>{e.preventDefault();showChart($("q").value);$("q").value=""};
+addEventListener("message",e=>{
+  if(e.origin!==location.origin||!e.data)return;
+  if(e.data.tp==="chart")showChart(e.data.symbol);
+  if(e.data.tp==="upgrade")openAcct(me.pro?"me":"buy");
+});
+const API="https://tickerpulse-proxy.tickerpulse-web.workers.dev";
+// Set to true once the Stripe key is stored on the Worker. Until then PRO shows "coming soon".
+const PRO_READY=false;
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let me={pro:false};
+async function api(path,opt={}){
+  const t=localStorage.getItem("tp:token");
+  const r=await fetch(API+path,{method:opt.body?"POST":"GET",headers:{"Content-Type":"application/json",...(t?{Authorization:"Bearer "+t}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  const j=await r.json().catch(()=>({error:"Network error"}));
+  if(!r.ok&&!j.error)j.error="Error "+r.status;
+  return j;
+}
+function view(v){document.querySelectorAll("#acct section").forEach(s=>s.hidden=s.dataset.v!==v);for(const m of ["inMsg","meMsg"])$(m).textContent="";if(PRO_READY)$("buyMsg").textContent=""}
+function openAcct(v){view(v||(me.pro?"me":"buy"));if(!$("acct").open)$("acct").showModal()}
+function msg(id,t,ok){$(id).textContent=t||"";$(id).classList.toggle("ok",!!ok)}
+function busy(b,on){$(b).disabled=on}
+function renderPro(){
+  const b=$("proBtn");b.hidden=false;
+  if(!PRO_READY&&!me.pro){b.textContent="★ PRO soon";$("buyGo").disabled=true;$("buyGo").textContent="PRO for the web is coming soon";$("buyEmail").hidden=true;
+    $("buyMsg").innerHTML='Want PRO today? It is available in the <a class="lk" href="https://chromewebstore.google.com/detail/tickerpulse/gkmjemccbpepgajfdlpmnckeahleldid" target="_blank" rel="noopener">TickerPulse Chrome extension</a>.';$("buyMsg").classList.add("ok");
+    document.querySelector('#acct a.lk[data-to="signin"]').hidden=true;return}
+  b.classList.toggle("on",me.pro);b.textContent=me.pro?"PRO ✓":"★ Get PRO";
+  if(me.pro)$("meText").textContent="Signed in as "+(me.email||"")+(me.until?" · renews "+new Date(me.until).toLocaleDateString():"");
+}
+function loadPanel(){$("panel").src="panel.html?v="+Date.now()}
+async function checkPro(){
+  const q=new URLSearchParams(location.search);
+  if(LOCAL&&q.has("pro")){me={pro:q.get("pro")==="1",email:"test (local)"};}
+  else if(q.get("paid")){
+    const j=await api("/pay/claim?session_id="+encodeURIComponent(q.get("paid")));
+    history.replaceState(null,"",location.pathname);
+    if(j.token){localStorage.setItem("tp:token",j.token);me={pro:true,email:j.email};const s=await api("/pay/status");if(s.pro)me=s;setTimeout(()=>{openAcct("me");msg("meMsg","Thank you! PRO is now unlocked.",true)},300)}
+    else alert("We could not confirm the payment yet: "+(j.error||"")+"\nIf you were charged, use Sign in with an e-mail code.");
+  }
+  else if(localStorage.getItem("tp:token")){const s=await api("/pay/status");me=s.pro?s:{pro:false};if(!s.pro&&s.error===undefined&&!s.email)localStorage.removeItem("tp:token")}
+  localStorage.setItem("tp:webPro",me.pro?"1":"0");
+  renderPro();
+}
+$("proBtn").onclick=()=>openAcct();
+$("acctX").onclick=()=>$("acct").close();
+document.querySelectorAll("#acct a.lk").forEach(a=>a.onclick=()=>view(a.dataset.to));
+$("buyGo").onclick=async()=>{busy("buyGo",true);msg("buyMsg","");
+  const j=await api("/pay/checkout",{body:{email:$("buyEmail").value.trim(),back:location.origin+location.pathname}});
+  if(j.url)location.href=j.url;else{msg("buyMsg",j.error||"Could not start the payment.");busy("buyGo",false)}};
+$("sendCode").onclick=async()=>{busy("sendCode",true);msg("inMsg","");
+  const j=await api("/pay/code",{body:{email:$("inEmail").value.trim()}});busy("sendCode",false);
+  if(j.sent){$("codeBox").hidden=false;$("inCode").focus();msg("inMsg","Code sent. Check your inbox (and spam).",true)}else msg("inMsg",j.error)};
+$("verify").onclick=async()=>{busy("verify",true);
+  const j=await api("/pay/verify",{body:{email:$("inEmail").value.trim(),code:$("inCode").value}});busy("verify",false);
+  if(j.token){localStorage.setItem("tp:token",j.token);await checkPro();loadPanel();view("me");msg("meMsg","Signed in. PRO is unlocked.",true)}else msg("inMsg",j.error)};
+$("inCode").onkeydown=e=>{if(e.key==="Enter")$("verify").click()};
+$("manage").onclick=async()=>{busy("manage",true);const j=await api("/pay/portal",{body:{back:location.origin+location.pathname}});busy("manage",false);
+  if(j.url)location.href=j.url;else msg("meMsg",j.error)};
+$("signout").onclick=()=>{localStorage.removeItem("tp:token");localStorage.setItem("tp:webPro","0");me={pro:false};renderPro();loadPanel();$("acct").close()};
+checkPro().finally(loadPanel);
+setPanel(localStorage.getItem("tp:webPanel")!=="0");
+showChart(localStorage.getItem("tp:webChart")||"NASDAQ:AAPL");
+</script>
+</body>
+</html>

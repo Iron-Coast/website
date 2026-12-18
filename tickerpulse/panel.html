@@ -1,0 +1,305 @@
+<head>
+  <meta charset="UTF-8">
+  <title>TickerPulse</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <!-- Add Lightweight Charts Library -->
+  <script src="lightweight-charts.standalone.production.js"></script>
+</head>
+<body id="app" class="dark">
+  <div class="main-layout">
+    
+  <!-- Top Header Row -->
+    <div class="top-header-row">
+      <div class="header-brand" style="display: flex; align-items: center; gap: 6px;">
+      <button id="market-data-btn" class="control-select" style="background: rgba(46, 125, 50, 0.25); color: #81c784; font-weight: 600; border: 1px solid rgba(46, 125, 50, 0.4); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 2px 6px; min-width: 65px;">🌍 Market</button>
+      </div>
+      <div class="header-controls">
+        <div class="top-shortcuts" style="margin-right: 4px;">
+          <a href="https://www.desmos.com/scientific?lang=no" target="_blank" class="shortcut-icon-btn" title="Calculator">
+            <svg class="calc-icon" viewBox="0 0 24 24" width="14" height="14">
+              <rect x="3" y="2" width="18" height="20" rx="3" fill="#64748b" stroke="#475569" stroke-width="1"/>
+              <rect x="6" y="5" width="12" height="4" rx="1" fill="#38bdf8"/>
+              <rect x="6" y="11" width="3" height="3" rx="0.5" fill="#cbd5e1"/>
+              <rect x="10.5" y="11" width="3" height="3" rx="0.5" fill="#cbd5e1"/>
+              <rect x="15" y="11" width="3" height="6" rx="0.5" fill="#1d4ed8"/>
+              <rect x="6" y="15" width="3" height="3" rx="0.5" fill="#cbd5e1"/>
+              <rect x="10.5" y="15" width="3" height="3" rx="0.5" fill="#cbd5e1"/>
+            </svg>
+          </a>
+          <a href="https://wise.com/gb/currency-converter/" target="_blank" class="shortcut-icon-btn" title="Currency Converter">💱</a>          
+        </div>
+        <button id="compact-banner-btn" class="pro-badge-btn">⭐ PRO (€14.99/yr)</button>
+        <select id="lang-select" class="control-select">
+          <option value="en">EN</option>
+          <option value="no">NO</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="it">IT</option>
+          <option value="ja">JA</option>
+          <option value="zh">ZH</option>
+        </select>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">🌙</button>
+      </div>
+    </div>
+
+    <!-- Config Row -->
+    <div class="config-row">
+      <div class="config-group" style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;">
+        <label id="exchange-label" style="display: none;">Exchange:</label>
+        <select id="asset-class-select" class="control-select">
+        <option value="stocks">Stocks</option>
+        <option value="indices">Indices</option>
+        <option value="forex">Forex</option>
+        <option value="crypto">Crypto</option>
+        <option value="commodities">Commodities</option>
+      </select>
+        <select id="market-exchange-select" class="control-select">
+          <option value="NASDAQ">NASDAQ</option>
+          <option value="NYSE">NYSE</option>
+          <option value="DJI">DJI</option>
+          <option value="EPA">Euronext Paris</option>
+          <option value="AMS">Euronext Amsterdam</option>
+          <option value="EBR">Euronext Brussels</option>
+          <option value="ELI">Euronext Lisbon</option>
+          <option value="OSE">OSE</option>
+          <option value="OMXSTO">OMXSTO</option>
+          <option value="OMXC">OMX Copenhagen</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <select id="refresh-interval-select" class="control-select">
+          <option value="30">30s</option>
+          <option value="60">60s</option>
+          <option value="180">180s</option>
+        </select>
+        <span id="countdown-timer" class="timer-badge">--s</span>
+        <button id="manual-refresh-btn" class="icon-btn" title="Refresh">🔄</button>
+      </div>
+    </div>
+
+    <!-- Ticker Bar -->
+    <div id="ticker-bar" class="ticker-bar">
+      <!-- Populated dynamically -->
+    </div>
+
+<!-- Chart Container -->  
+    <div class="chart-container">
+      <div class="chart-header-bar">
+        <!-- Top Row: Ticker Info & Yahoo Link -->
+        <div class="chart-header-top-row">
+          <a id="chart-title-badge" href="#" target="_blank" class="chart-title-badge" title="Open full chart on TradingView" style="text-decoration:none;">--</a>
+          <span id="header-live-price" style="margin-left: 10px; font-weight: 600; font-size: 13px;">--</span>
+          <div class="chart-links">
+            <a id="yahoo-chart-link" href="#" target="_blank" class="external-chart-btn" title="View on Yahoo Finance">Yahoo</a>
+          </div>
+        </div><!-- Properly closes chart-header-top-row -->
+
+        <!-- Bottom Row: Timeframes & Controls -->
+        <div class="chart-controls-group">
+          <div class="timeframe-buttons" id="timeframe-buttons-container">
+            <button class="tf-btn" data-tf="1D">1D</button>
+            <button class="tf-btn" data-tf="1M">1M</button>
+            <button class="tf-btn active" data-tf="3M">3M</button>
+            <button class="tf-btn" data-tf="1Y">1Y</button>
+            <button class="tf-btn" data-tf="5Y">5Y</button>
+            <button class="tf-btn" data-tf="ALL">ALL</button>
+            
+          <div class="ind-dropdown-container">
+            <button id="ind-dropdown-btn" class="ind-btn">Ind ▾</button>
+            <div id="ind-dropdown-menu" class="ind-menu hidden">
+              <label><input type="checkbox" value="EMA50"> EMA 50</label>
+              <label><input type="checkbox" value="EMA15"> EMA 15</label>
+              <label><input type="checkbox" value="BB"> Bollinger Bands</label>
+              <label><input type="checkbox" value="RSI"> RSI</label>
+              <label><input type="checkbox" value="MACD"> MACD</label>
+            </div>
+          </div>
+          <button id="lw-reset-btn" class="tf-btn" title="Reset Zoom" style="margin-left: 4px;">↺</button>
+        </div> <!-- Closes timeframe-buttons-container here -->
+        
+          <div class="chart-view-toggle" style="display: flex; gap: 3px; align-items: center;">
+            <button id="normal-view-btn" class="tf-btn active" title="Normal Chart View" style="border: 1px solid #ffffff; padding: 1px 5px; font-weight: 700;">N</button>
+            <button id="advanced-view-btn" class="tf-btn" title="Advanced Chart View" style="border: 1px solid #ffffff; padding: 1px 5px; font-weight: 700;">A</button>
+            <div style="width: 1px; background: #363c4e; margin: 0 1px;"></div>
+            <button id="chart-toggle-btn" class="tf-btn" title="Hide/Show Chart" style="border: 1px solid #ffffff; padding: 1px 5px; font-weight: 700;">👁</button>
+            <button id="chart-fullscreen-btn" class="tf-btn" title="Full Zoom / Open Chart Fullscreen" style="border: 1px solid #ffffff; padding: 1px 4px; font-weight: 700; display: flex; align-items: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+              </svg>
+            </button>
+            <div style="width: 1px; background: #363c4e; margin: 0 1px;"></div>
+            <button id="chart-shrink-btn" class="tf-btn" title="Decrease Height 20%" style="border: 1px solid #ffffff; padding: 1px 5px; font-weight: 700;">-</button>
+            <button id="chart-reset-btn" class="tf-btn" title="Reset Default Size" style="border: 1px solid #ffffff; padding: 1px 5px; font-weight: 700;">↺</button>
+            <button id="chart-expand-btn" class="tf-btn" title="Increase Height 20%" style="border: 1px solid #ffffff; padding: 1px 5px; font-weight: 700;">+</button>
+          </div>
+        </div>
+      </div>
+      <div id="tradingview-widget-container" style="width: 100%; flex: 1;"></div>
+    </div>
+
+    <!-- Stock Tip Card -->
+    <div class="stock-tip-card">
+      <div class="stock-tip-left">
+        <span id="stock-tip-header" class="tip-header">Tip</span>
+        <a id="stock-tip-symbol" href="#" target="_blank" class="stock-tip-badge">--</a>
+      </div>
+      <span id="stock-tip-desc" class="stock-tip-desc">Analyzing market catalysts...</span>
+    </div>
+
+    <!-- News / Data / Earnings / Screener / Insider / Movers / Holders Section -->
+    <div class="news-section">
+      <div class="feed-active-header" style="flex-direction: column; align-items: stretch; gap: 4px; padding-bottom: 6px;">
+        <div style="display: flex; gap: 4px; width: 100%;">
+          <button id="screener-btn" class="feed-tab-btn" style="flex: 1; background: rgba(25, 118, 210, 0.25); color: #2b86d1; font-weight: 600; border: 1px solid rgba(25, 118, 210, 0.4); justify-content: center;">📊 Screener</button>
+          <button id="tab-gainers-btn" class="feed-tab-btn" style="flex: 1; background: rgba(33, 150, 243, 0.2); border-color: rgba(33, 150, 243, 0.4); color: #2b86d1; font-weight: 600; justify-content: center;">📈 Movers</button>
+        </div>
+        <div class="tab-buttons-group" style="display: flex; gap: 4px; width: 100%;">
+          <button id="tab-news-btn" class="feed-tab-btn active" style="flex: 1;">News</button>
+          <button id="tab-financials-btn" class="feed-tab-btn" style="flex: 1;">Data</button>
+          <button id="tab-earnings-btn" class="feed-tab-btn" style="flex: 1;">Earnings</button>
+          <button id="tab-insiders-btn" class="feed-tab-btn red-tab" style="flex: 1;">Insider</button>
+          <button id="tab-holdings-btn" class="feed-tab-btn red-tab" style="flex: 1;">Holders</button>
+        </div>
+      </div>
+
+      <div id="news-content-pane" class="feed-pane">
+        <ul id="news-feed" class="news-list">
+          <li class="status-msg">Loading news feed...</li>
+        </ul>
+      </div>
+
+      <div id="financials-content-pane" class="feed-pane hidden" style="width: 100%; flex: 1; height: 100%;">
+        <div id="tradingview-financials-container" style="width: 100%; height: 100%;"></div>
+      </div>
+
+      <div id="earnings-content-pane" class="feed-pane hidden" style="width: 100%; flex: 1; height: 100%; display: flex; flex-direction: column; overflow-y: auto; padding: 10px;">
+        <div id="earnings-static-title" class="earnings-header-title" style="font-size: 11px; font-weight: 700; color: #d1d4dc; margin-bottom: 6px;">Kvartalsrapporter & Analyser</div>
+        <div id="earnings-list-container" style="display: flex; flex-direction: column; gap: 6px;">
+          <div class="status-msg">Laddar...</div>
+        </div>
+      </div>
+
+      <div id="insiders-content-pane" class="feed-pane hidden" style="width: 100%; flex: 1; height: 100%; display: flex; flex-direction: column; overflow-y: auto; padding: 10px;">
+        <div id="insiders-static-title" style="font-size: 11px; font-weight: 700; color: #d1d4dc; margin-bottom: 6px;">Innsidere & Handler</div>
+        <div id="insiders-list-container" style="display: flex; flex-direction: column; gap: 6px;">
+          <div class="status-msg">Laddar...</div>
+        </div>
+      </div>
+
+      <div id="gainers-content-pane" class="feed-pane hidden" style="width: 100%; flex: 1; height: 100%; display: flex; flex-direction: column; overflow: hidden;">
+        <div class="gainers-header-bar"></div>
+        <div id="tradingview-gainers-container" style="width: 100%; flex: 1; overflow-y: auto;"></div>
+      </div>
+
+      <div id="holdings-content-pane" class="feed-pane hidden" style="width: 100%; flex: 1; height: 100%; display: flex; flex-direction: column; overflow-y: auto; padding: 10px;">
+        <div id="holdings-static-title" style="font-size: 11px; font-weight: 700; color: #d1d4dc; margin-bottom: 6px;">Større Aksjonærer & Eierskap</div>
+        <div id="holdings-list-container" style="display: flex; flex-direction: column; gap: 6px;">
+          <div class="status-msg">Laddar...</div>
+        </div>
+      </div>
+
+      <div id="markets-content-pane" class="feed-pane hidden" style="width: 100%; flex: 1; height: 100%;">
+        <div id="tradingview-markets-container" style="width: 100%; height: 100%;"></div>
+      </div>
+    </div>
+
+     <!-- Footer API Section -->
+<div class="api-footer-section">
+  <div class="api-footer-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <span id="api-section-title" class="api-sec-title">Custom Endpoints / API</span>
+    <div style="display: flex; gap: 6px;">
+      <button id="open-stock-api-btn" class="add-api-btn">🔑 Stock API</button>
+      <button id="add-api-btn" class="add-api-btn">📰 News API</button>
+    </div>
+  </div>
+  <div id="custom-api-list" class="api-endpoints-list"></div>
+</div>
+
+  <!-- Modals -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="edit-modal-title">Edit Ticker</h3>
+      <label id="edit-modal-label" for="edit-modal-input">Symbol:</label>
+      <input type="text" id="edit-modal-input" autocomplete="off" />
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+        <button id="modal-delete-btn" class="modal-btn delete-btn">Delete</button>
+        <div class="modal-buttons" style="display: flex; gap: 6px;">
+          <button id="modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
+          <button id="modal-save-btn" class="modal-btn save-btn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Restore Controls -->
+<div style="display: flex; gap: 8px; margin-top: 4px;">
+  <button id="export-settings-btn" class="tf-btn" style="flex: 1; padding: 6px;">💾 Export Settings</button>
+  <button id="import-settings-btn" class="tf-btn" style="flex: 1; padding: 6px;">📂 Import Settings</button>
+  <input type="file" id="import-settings-input" accept=".json" style="display: none;" />
+</div>
+
+ <div id="api-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3 id="api-modal-title" style="margin-top: 0; font-size: 13px; color: #fff; margin-bottom: 12px;">News API & RSS Settings</h3>
+    
+    <label for="api-modal-name-input" style="display: block; font-size: 11px; color: #848e9c; margin-bottom: 4px;">Feed Name:</label>
+    <input type="text" id="api-modal-name-input" placeholder="e.g. Financial Times" style="width: 100%; margin-bottom: 10px; padding: 6px; font-size: 11px; background: #131722; color: #fff; border: 1px solid #2a2e39; border-radius: 4px; box-sizing: border-box;" />
+    
+    <label for="api-modal-url-input" style="display: block; font-size: 11px; color: #848e9c; margin-bottom: 4px;">RSS XML URL / API Endpoint:</label>
+    <input type="text" id="api-modal-url-input" placeholder="https://..." style="width: 100%; margin-bottom: 14px; padding: 6px; font-size: 11px; background: #131722; color: #fff; border: 1px solid #2a2e39; border-radius: 4px; box-sizing: border-box;" />
+    
+    <div style="display: flex; justify-content: flex-end; gap: 6px;">
+      <button id="api-modal-cancel-btn" class="modal-btn cancel-btn">Cancel</button>
+      <button id="api-modal-save-btn" class="modal-btn save-btn">Save Feed</button>
+    </div>
+  </div>
+</div>
+
+  <div id="market-modal" class="modal hidden">
+    <div class="modal-content" style="width: 380px; height: 624px; display: flex; flex-direction: column;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <h3 id="market-modal-title">Global Markets</h3>
+        <button id="market-modal-close" class="modal-btn cancel-btn">✕</button>
+      </div>
+      <div style="flex: 1; overflow: hidden;">
+        <iframe id="market-widget-iframe" scrolling="no" allowtransparency="true" frameborder="0" src="" style="box-sizing: border-box; height: 100%; width: 100%;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stock API Settings Modal -->
+<div id="stock-api-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3 class="modal-title" style="margin-top: 0; font-size: 13px; color: #fff; margin-bottom: 12px;">Live Stock API Settings</h3>
+    
+    <label for="api-provider-select" style="display: block; font-size: 11px; color: #848e9c; margin-bottom: 4px;">Data Provider:</label>
+    <select id="api-provider-select" style="width: 100%; margin-bottom: 10px; padding: 6px; font-size: 11px; background: #131722; color: #fff; border: 1px solid #2a2e39; border-radius: 4px;">
+      <option value="twelvedata">Twelve Data (Default)</option>
+      <option value="finnhub">Finnhub</option>
+      <option value="eodhd">EODHD APIs</option>
+      <option value="ibkr">Interactive Brokers (Local VM: 192.168.0.106)</option>
+      
+      <!-- Hidden unused providers -->
+      <option value="fmp" style="display: none;">Financial Modeling Prep (FMP)</option>
+      <option value="alphavantage" style="display: none;">Alpha Vantage</option>
+      <option value="tiingo" style="display: none;">Tiingo</option>
+      <option value="polygon" style="display: none;">Polygon.io</option>
+    </select>
+    
+    <label for="twelve-data-key-input" style="display: block; font-size: 11px; color: #848e9c; margin-bottom: 4px;">API Key:</label>
+    <input type="password" id="twelve-data-key-input" placeholder="Enter API Key..." style="width: 100%; margin-bottom: 6px; padding: 6px; font-size: 11px; background: #131722; color: #fff; border: 1px solid #2a2e39; border-radius: 4px; box-sizing: border-box;" />
+    
+    <div id="key-status-msg" style="font-size: 10px; color: #848e9c; min-height: 14px; margin-bottom: 10px;"></div>
+    
+    <div style="display: flex; justify-content: flex-end; gap: 6px;">
+      <button id="close-stock-api-btn" class="modal-btn cancel-btn">Cancel</button>
+      <button id="save-api-key-btn" class="modal-btn save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+  <script src="web-shim.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

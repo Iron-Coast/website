@@ -1,0 +1,98 @@
+// TickerPulse Web – makes the extension's side panel code run on a normal web page.
+// Loaded before sidepanel.js. Replaces chrome.* APIs, ExtPay, and routes data requests through the proxy.
+(function () {
+  "use strict";
+
+  // Where the data proxy (Cloudflare Worker) lives. Local dev server serves it at /proxy.
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const LIVE = "https://tickerpulse-proxy.tickerpulse-web.workers.dev";
+  // ?liveproxy on localhost tests against the real Cloudflare Worker
+  const PROXY = window.TP_PROXY || (LOCAL && !/[?&]liveproxy/.test(location.search) ? location.origin + "/proxy" : LIVE);
+
+  // Hosts a web page cannot read directly (no CORS / needs cookies) – these go through the proxy.
+  const PROXIED = ["query1.finance.yahoo.com", "query2.finance.yahoo.com", "finance.yahoo.com", "news.google.com"];
+
+  const realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    try {
+      const url = typeof input === "string" ? input : input && input.url;
+      if (url) {
+        const u = new URL(url, location.href);
+        if (PROXIED.includes(u.hostname)) {
+          return realFetch(PROXY + "?u=" + encodeURIComponent(u.href), { method: "GET" });
+        }
+      }
+    } catch (e) { /* fall through */ }
+    return realFetch(input, init);
+  };
+
+  // chrome.storage.local -> localStorage (JSON per key)
+  const P = "tp:";
+  const store = {
+    async get(keys) {
+      const out = {};
+      const list = keys == null ? Object.keys(localStorage).filter(k => k.startsWith(P)).map(k => k.slice(P.length))
+        : Array.isArray(keys) ? keys : typeof keys === "string" ? [keys] : Object.keys(keys);
+      for (const k of list) {
+        const raw = localStorage.getItem(P + k);
+        if (raw != null) { try { out[k] = JSON.parse(raw); } catch { out[k] = raw; } }
+        else if (keys && typeof keys === "object" && !Array.isArray(keys)) out[k] = keys[k];
+      }
+      return out;
+    },
+    async set(obj) {
+      for (const [k, v] of Object.entries(obj || {})) {
+        try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) { console.warn("Storage full:", k, e); }
+      }
+    },
+    async remove(keys) { for (const k of [].concat(keys)) localStorage.removeItem(P + k); }
+  };
+
+  window.chrome = window.chrome || {};
+  chrome.storage = { local: store };
+  chrome.i18n = { getUILanguage: () => navigator.language || "en" };
+  chrome.runtime = { getURL: p => new URL(p, location.href).href, id: "web" };
+  chrome.tabs = { create: ({ url }) => { window.open(url, "_blank", "noopener"); return Promise.resolve({}); } };
+
+  // Inside the web page: "open in TradingView" shows the symbol in the big chart instead of a new tab.
+  const embedded = window.parent !== window;
+  function chartSymbol(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (/(^|\.)tradingview\.com$/.test(u.hostname) && u.pathname.startsWith("/chart")) return u.searchParams.get("symbol");
+    } catch {}
+    return null;
+  }
+  const realOpen = window.open.bind(window);
+  window.open = function (url, target, features) {
+    const sym = embedded && url && chartSymbol(url);
+    if (sym) { window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); return null; }
+    return realOpen(url, target, features);
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    const sym = embedded && chartSymbol(a.href);
+    if (sym) { e.preventDefault(); window.parent.postMessage({ tp: "chart", symbol: sym }, location.origin); }
+    else if (/^https?:/.test(a.href) && new URL(a.href).origin !== location.origin && !a.target) a.target = "_blank";
+  }, true);
+
+  // ExtPay stand-in. The page (index.html) checks PRO with the server (Stripe) before it loads
+  // this panel and stores the answer in tp:webPro. Buying / signing in happens in the page.
+  const paid = localStorage.getItem("tp:webPro") === "1";
+  if (!paid) {
+    // The extension caches PRO in its saved state; on the web the stand-in decides.
+    try { const s = JSON.parse(localStorage.getItem("tp:state") || "null"); if (s && s.isPro) { s.isPro = false; localStorage.setItem("tp:state", JSON.stringify(s)); } } catch {}
+  }
+  window.ExtPay = function () {
+    return {
+      getUser: async () => ({ paid, paidAt: paid ? new Date() : null, installedAt: new Date(), trialStartedAt: null }),
+      onPaid: { addListener() {} },
+      openPaymentPage() {
+        window.parent.postMessage({ tp: "upgrade" }, location.origin);
+        if (window.parent === window) location.href = "./";
+      },
+      openTrialPage() { this.openPaymentPage(); }
+    };
+  };
+})();

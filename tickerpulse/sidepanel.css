@@ -1,0 +1,819 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+}
+
+body.dark {
+  background-color: #131722;
+  color: #d1d4dc;
+}
+
+body.light {
+  background-color: #f0f3fa;
+  color: #131722;
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  padding: 4px;
+  gap: 8px;
+}
+
+/* Top Header */
+.top-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-square {
+  width: 12px;
+  height: 12px;
+  background-color: #e53935;
+  border-radius: 2px;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.top-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+}
+
+.shortcut-icon-btn {
+  background: #2a2e39;
+  border: 1px solid #363c4e;
+  color: #d1d4dc;
+  font-size: 10px;
+  width: 36px;
+  height: 18px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shortcut-icon-btn svg.calc-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+body.light .shortcut-icon-btn {
+  background: #ffffff;
+  border-color: #cccccc;
+  color: #131722;
+}
+
+.shortcut-icon-btn:hover {
+  background: #e53935;
+  color: #ffffff;
+  border-color: #e53935;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pro-badge-btn {
+  background: rgba(46, 125, 50, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(46, 125, 50, 0.9);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 3px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.pro-badge-btn.pro-active {
+  background: rgba(46, 125, 50, 0.85) !important;
+}
+
+.control-select {
+  background: #2a2e39;
+  color: #d1d4dc;
+  border: 1px solid #363c4e;
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 2px 4px;
+  height: 22px;
+}
+
+body.light .control-select {
+  background: #ffffff;
+  color: #131722;
+  border-color: #cccccc;
+}
+
+.mkt-status-btn {
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+  height: 22px;
+}
+
+body.dark .mkt-positive,
+.mkt-positive {
+  background: rgba(46, 125, 50, 0.25) !important;
+  border: 1px solid rgba(46, 125, 50, 0.4) !important;
+  color: #81c784 !important;
+}
+
+body.dark .mkt-negative,
+.mkt-negative {
+  background: rgba(198, 40, 40, 0.25) !important;
+  border: 1px solid rgba(198, 40, 40, 0.4) !important;
+  color: #e57373 !important;
+}
+
+body.light .mkt-positive {
+  background: #c8e6c9 !important;
+  border: 1px solid #a5d6a7 !important;
+  color: #004d40 !important;
+}
+
+body.light .mkt-negative {
+  background: #ffcdd2 !important;
+  border: 1px solid #ef9a9a !important;
+  color: #b71c1c !important;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px;
+}
+
+.config-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.config-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.timer-badge {
+  font-size: 11px;
+  color: #787b86;
+  min-width: 24px;
+  text-align: right;
+}
+
+.ticker-bar {
+  display: flex;
+  flex-wrap: wrap;         /* Allows tickers to drop to a new line */
+  gap: 4px;                /* Tight spacing between buttons */
+  max-height: 82px;        /* Fits exactly 3 rows of 24px buttons + 4px gaps */
+  overflow-y: auto;        /* Adds vertical scrollbar when exceeding 3 lines */
+  overflow-x: hidden;      /* Removes the horizontal scrollbar */
+  padding-bottom: 2px;
+}
+
+.ticker-btn-wrapper {
+  display: flex;
+  align-items: center;
+  background: #2a2e39;
+  border: 1px solid #363c4e;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 24px;            /* Locks wrapper height to match button */
+}
+
+body.light .ticker-btn-wrapper {
+  background: #ffffff;
+  border-color: #cccccc;
+}
+
+.ticker-btn {
+  background: transparent;
+  color: #d1d4dc;
+  border: none;
+  padding: 2px 14px 2px 6px; 
+  font-size: 10px;           
+  font-weight: 600;
+  height: 24px;              
+  min-width: auto;           
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  white-space: nowrap;       
+  cursor: pointer;
+}
+
+body.light .ticker-btn {
+  color: #131722;
+}
+
+.ticker-btn.active {
+  background: #e53935;
+  color: #ffffff;
+}
+
+.ticker-edit-icon {
+  font-size: 8px;            
+  padding: 2px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+body.light .ticker-edit-icon {
+  background: #d0d4e0;
+  border-left: 1px solid #bbbfcc;
+}
+
+body.light .ticker-edit-icon:hover {
+  background: #c0c4d0;
+}
+
+.add-ticker-btn {
+  background: rgba(46, 125, 50, 0.3);
+  color: #81c784;
+  border: 1px solid rgba(46, 125, 50, 0.5);
+  border-radius: 4px;
+  padding: 2px 8px;
+  height: 24px;
+  font-size: 11px;           
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+body.light .add-ticker-btn {
+  background: #c8e6c9 !important;
+  color: #004d40 !important;
+  border: 1px solid #a5d6a7 !important;
+  border-radius: 4px !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important; 
+  font-weight: 700 !important;
+}
+
+body.light .add-ticker-btn:hover {
+  background: #a5d6a7 !important;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 320px;
+  background: #1e222d;
+  border: 1px solid #2a2e39;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+body.light .chart-container {
+  background: #ffffff;
+  border-color: #e0e3eb;
+}
+
+/* Chart Header Bar (Stacked Rows) */
+.chart-header-bar {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px;
+  background: #131722;
+  border-bottom: 1px solid #2a2e39;
+  gap: 4px;
+}
+
+body.dark .chart-header-bar {
+  background: #131722 !important;
+  border-bottom: 1px solid #2a2e39 !important;
+  color: #d1d4dc !important;
+}
+
+body.light .chart-header-bar {
+  background: #f8f9fd;
+  border-color: #e0e3eb;
+}
+
+.chart-header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.chart-title-badge {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chart-controls-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.timeframe-buttons {
+  display: flex;
+  gap: 3px;
+}
+.ind-dropdown {
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+  height: 20px !important;
+  border-radius: 3px !important;
+  box-sizing: border-box !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: inherit !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  outline: none !important;
+  cursor: pointer !important;
+}
+
+.ind-dropdown option {
+  background-color: #1e222d !important;
+  color: #d1d4dc !important;
+}
+
+.tf-btn {
+  background: transparent;
+  border: none;
+  color: #787b86;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 5px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.tf-btn.active {
+  background: #e53935;
+  color: #ffffff;
+}
+
+.chart-view-toggle {
+  margin-left: auto !important;
+}
+
+.external-chart-btn {
+  background: transparent;
+  border: none;
+  color: #2962ff;
+  font-size: 11px;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.external-chart-btn:hover {
+  text-decoration: underline;
+}
+
+#tradingview-widget-container {
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#tradingview-widget-container iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+}
+
+.stock-tip-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e222d;
+  border: 1px solid #2a2e39;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 10px;
+  min-height: 24px;
+}
+
+body.light .stock-tip-card {
+  background: #ffffff;
+  border-color: #e0e3eb;
+}
+
+.stock-tip-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tip-header {
+  font-weight: 700;
+  color: #787b86;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.stock-tip-badge {
+  background: rgba(41, 98, 255, 0.85);
+  border: 1px solid rgba(41, 98, 255, 0.9);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.stock-tip-desc {
+  color: #d1d4dc;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.light .stock-tip-desc {
+  color: #131722;
+}
+
+.news-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #1e222d;
+  border: 1px solid #2a2e39;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+body.light .news-section {
+  background: #f8f9fd;
+  border-color: #e0e3eb;
+}
+
+.feed-active-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid #2a2e39;
+  background: #131722;
+}
+
+body.light .feed-active-header {
+  background: #f8f9fd;
+  border-color: #e0e3eb;
+}
+
+.active-feed-badge {
+  font-weight: 700;
+  color: #e53935;
+  font-size: 13px;
+}
+
+.feed-tab-btn {
+  background: #2a2e39;
+  color: #787b86;
+  border: 1px solid #363c4e;
+  padding: 3px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.light .feed-tab-btn {
+  background: #e0e3eb;
+  color: #70757a;
+  border-color: #cccccc;
+}
+
+body.light .feed-tab-btn.active {
+  background: rgba(229, 57, 53, 0.15) !important;
+  color: #e53935 !important;
+  border-color: rgba(229, 57, 53, 0.4) !important;
+}
+
+.feed-tab-btn.active {
+  background: rgba(229, 57, 53, 0.15) !important;
+  color: #f7525f !important;
+  border-color: rgba(247, 82, 95, 0.4) !important;
+}
+
+.feed-pane {
+  flex: 1;
+  overflow-y: auto;
+}
+
+body.light .feed-pane {
+  background: #f8f9fd;
+}
+
+.feed-pane.hidden {
+  display: none !important;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.news-list li {
+  padding: 8px 4px;
+  border-bottom: 1px solid #2a2e39;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+body.light .news-list li {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e0e3eb;
+}
+
+body.light .news-list li.highlight {
+  background: #fff8e1 !important;
+  border-left: 3px solid #ff9800 !important;
+}
+
+.news-list li.highlight {
+  background: rgba(255, 152, 0, 0.08);
+  border-left: 3px solid #ff9800;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.ticker-badge {
+  background: #2a2e39;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+body.light .ticker-badge {
+  background: #e0e3eb;
+  color: #131722;
+}
+
+.highlight-tag {
+  background: #ff9800;
+  color: #000000;
+  font-weight: 700;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.news-time {
+  font-size: 10px;
+  color: #787b86;
+  margin-left: auto;
+}
+
+.news-title {
+  color: #d1d4dc;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  width: 100%;
+  display: block;
+}
+
+.news-title:hover,
+.news-title:focus,
+.news-title:active {
+  color: #e53935 !important;
+  text-decoration: underline;
+}
+
+body.light .news-title {
+  color: #131722;
+}
+
+.report-analyst-link,
+.report-analyst-link:visited {
+  color: #2962ff !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.report-analyst-link:hover {
+  text-decoration: underline;
+  color: #e53935 !important;
+}
+
+.status-msg {
+  widget-align: center;
+  padding: 12px;
+  text-align: center;
+  color: #787b86;
+  font-size: 12px;
+}
+
+.api-footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #1e222d;
+  border: 1px solid #2a2e39;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+body.light .api-footer-section {
+  background: #f8f9fd;
+  border-color: #e0e3eb;
+}
+
+.api-footer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.api-sec-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #787b86;
+}
+
+.add-api-btn {
+  background: transparent;
+  border: 1px solid #363c4e;
+  color: #64b5f6;
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.api-endpoints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.api-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #787b86;
+}
+
+.api-route {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.api-st {
+  color: #81c784;
+  font-weight: 600;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #1e222d;
+  border: 1px solid #2a2e39;
+  border-radius: 6px;
+  padding: 12px;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.light .modal-content {
+  background: #ffffff;
+  border-color: #e0e3eb;
+}
+
+.modal-content h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.modal-content input {
+  background: #131722;
+  border: 1px solid #363c4e;
+  color: #d1d4dc;
+  padding: 4px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+body.light .modal-content input {
+  background: #f8f9fd;
+  color: #131722;
+  border-color: #cccccc;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.modal-btn {
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+}
+
+.cancel-btn {
+  background: #2a2e39;
+  color: #d1d4dc;
+}
+
+.save-btn {
+  background: #e53935;
+  color: #ffffff;
+}
+
+.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
