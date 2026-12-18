@@ -580,7 +580,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
   }
   addEventListener("scroll",()=>{if(!ixT)ixT=setTimeout(ixSpy,60)},{passive:true});
   addEventListener("resize",ixSpy);ixSpy();
-  try{if(localStorage.getItem(IXK)==="1"&&!body.classList.contains("tp-on"))ixOn(true)}catch(e){}
+  try{const k=localStorage.getItem(IXK);if((k==="1"||(k===null&&innerWidth>=1100))&&!body.classList.contains("tp-on"))ixOn(true)}catch(e){}
   $("tpOff").onclick=()=>on(false);
   $("tpChartX").onclick=()=>{$("tpChart").hidden=true};
   addEventListener("message",e=>{
