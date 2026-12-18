@@ -127,7 +127,9 @@ a.chip:hover{border-color:var(--teal);color:var(--ink)}
 .gmstat b{font-weight:800}
 .gmstat i{font-style:normal;font-weight:800;color:#e2b04a}
 @media(max-width:700px){.tgrid .gmcard{flex-direction:column;gap:8px;text-align:center;padding:12px 10px}.tgrid .gmcard .gmshield{height:76px}.gmtxt{align-items:center}.gmstat{font-size:13px}.gmtxt strong{font-size:18px}.gmtxt em{font-size:12.5px;-webkit-line-clamp:3}}
-.tgrid .tsh figcaption{bottom:auto;top:8px}
+.tgrid .tsh{display:flex;flex-direction:column;gap:6px}
+.tgrid .tsh img{flex:1;min-height:0;height:auto}
+.tgrid .tsh figcaption{position:static;order:-1;width:auto;max-width:none;text-align:center;flex:none}
 .wide{grid-column:span 2}
 .k1{background:light-dark(#eef3f8,#121a25)}
 .k2{background:var(--t2)}
