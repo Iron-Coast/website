@@ -396,6 +396,7 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(doc
     const fix={"PEPPERSTONE:NATGAS":"NYMEX:NG1!","PEPPERSTONE:COPPER":"COMEX:HG1!"};
     sym=fix[sym]||sym.replace(/^PEPPERSTONE:/,"");
     $("tpSym").textContent=sym;
+    $("tpExt").href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent(sym);$("tpExt").textContent="Open in TradingView ↗";$("tpExt").hidden=false;
     const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Etc/UTC";
     const cfg={autosize:true,symbol:sym,interval:"D",timezone:tz,theme:"dark",style:"1",locale:"en",backgroundColor:"#0e121b",gridColor:"rgba(42,46,57,0.4)",allow_symbol_change:true,save_image:false,withdateranges:true,support_host:"https://www.tradingview.com"};
     $("tpChartF").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));

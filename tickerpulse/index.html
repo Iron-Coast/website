@@ -110,7 +110,7 @@ function showChart(symbol){
   const fix={"PEPPERSTONE:NATGAS":"NYMEX:NG1!","PEPPERSTONE:COPPER":"COMEX:HG1!"};
   symbol=fix[symbol]||symbol.replace(/^PEPPERSTONE:/,"");
   localStorage.setItem("tp:webChart",symbol);
-  $("symName").textContent=symbol;$("ext").hidden=true;$("chart").style.filter="";
+  $("symName").textContent=symbol;$("ext").href="https://www.tradingview.com/chart/?symbol="+encodeURIComponent(symbol);$("ext").textContent="· Open in TradingView ↗";$("ext").hidden=false;$("chart").style.filter="";
   const cfg={autosize:true,symbol,interval:"D",timezone:tz,theme:"dark",style:"1",locale:"en",backgroundColor:"#0e121b",gridColor:"rgba(42,46,57,0.4)",allow_symbol_change:true,save_image:false,hide_side_toolbar:false,withdateranges:true,support_host:"https://www.tradingview.com"};
   $("chart").src="https://s.tradingview.com/embed-widget/advanced-chart/?locale=en&t="+Date.now()+"#"+encodeURIComponent(JSON.stringify(cfg));
 }
