@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screener – TickerPulse</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0e121b;color:#d1d4dc;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid #262c3a;position:sticky;top:0;background:#0e121b;z-index:2}
+.top h1{font-size:15px;margin:0 8px 0 0}
+.tabs button,.top select,.top input{background:#131722;border:1px solid #2c3345;color:#d1d4dc;border-radius:6px;padding:5px 10px;font:inherit}
+.tabs button.on{background:#e53935;border-color:#e53935;color:#fff}
+.top input{min-width:160px}
+.note{color:#6b7385;font-size:11px;margin-left:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #1c2130}
+th{position:sticky;top:var(--th,49px);background:#131722;color:#8b93a7;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none}
+th:hover{color:#fff}
+th.l,td.l{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#161b27}
+.sym{color:#2962ff;font-weight:600}
+.nm{color:#8b93a7;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.up{color:#26a69a}.dn{color:#ef5350}
+.bar{display:inline-block;width:70px;height:5px;background:#262c3a;border-radius:3px;position:relative;vertical-align:middle}
+.bar i{position:absolute;top:-2px;width:3px;height:9px;background:#d1d4dc;border-radius:2px}
+.msg{padding:30px;text-align:center;color:#8b93a7}
+.wrap{}
+@media(max-width:700px){.nm,th[data-k=name],th[data-k=vol],td:nth-child(8),th[data-k=rng],td:nth-child(9){display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 id="ttl">Screener</h1>
+  <div class="tabs" id="tabs"></div>
+  <input id="q" type="search" placeholder="Filter by ticker or name…">
+  <span class="note">Yahoo Finance · 15 min delayed · click a row for the chart</span>
+</div>
+<div class="wrap"><table>
+  <thead><tr id="hd"></tr></thead>
+  <tbody id="bd"><tr><td class="msg" colspan="9">Loading…</td></tr></tbody>
+</table></div>
+<script>
+// Own screener for markets TradingView will not show in its embedded screener (Oslo Børs, Nasdaq Stockholm)
+const API="https://tickerpulse-proxy.tickerpulse-web.workers.dev";
+const MARKETS={
+  norway:{name:"Norway",tv:"OSL",suffix:".OL",list:"EQNR DNB TEL NHY MOWI ORK YAR AKRBP KOG SALM STB GJF SUBC NAS TOM FRO NOD AKER SCATC BAKKA ENTRA VAR AUTO KIT HAFNI MPCC BWLPG NEL TGS AUSS ELK VEI AFG ATEA BOUV SCHA LSG PROT WAWI BORR DOFG HAUTO AKSO CADLR ODL OKEA PEN RECSI SB1NO MING NONG SRBNK SPOL BWO HEX KAHOT ULTI EPR NORBT CRAYN SMCRT".split(" ")},
+  sweden:{name:"Sweden",tv:"OMXSTO",suffix:".ST",list:"ABB AZN ATCO-A ATCO-B INVE-B VOLV-B ERIC-B HM-B SEB-A SHB-A SWED-A NDA-SE ASSA-B ALFA SAND HEXA-B EVO ESSITY-B SKF-B BOL SAAB-B TELIA TEL2-B ELUX-B GETI-B NIBE-B SCA-B SINCH EQT ADDT-B LIFCO-B INDU-C EPI-A AAK HUSQ-B SSAB-A SKA-B KINV-B CAST SBB-B AXFO TREL-B LATO-B HOLM-B BEIJ-B INDT SECU-B ALIV-SDB SOBI".split(" ")}
+};
+const COLS=[
+  ["sym","Ticker","l"],["name","Name","l"],["price","Price"],["chg","Chg %"],["cap","Mkt cap"],["pe","P/E"],["div","Div %"],["vol","Volume"],["rng","52w range"]
+];
+const $=id=>document.getElementById(id);
+let mkt=(new URLSearchParams(location.search).get("m")||"norway").toLowerCase();if(!MARKETS[mkt])mkt="norway";
+let rows=[],sortKey="cap",sortDir=-1;
+const big=v=>v==null?"–":v>=1e12?(v/1e12).toFixed(2)+"T":v>=1e9?(v/1e9).toFixed(1)+"B":v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?(v/1e3).toFixed(0)+"K":String(v);
+const num=(v,d=2)=>v==null||isNaN(v)?"–":v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+$("tabs").innerHTML=Object.entries(MARKETS).map(([k,m])=>`<button data-m="${k}">${m.name}</button>`).join(" ");
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){mkt=b.dataset.m;load()}};
+$("hd").innerHTML=COLS.map(([k,t,c])=>`<th data-k="${k}" class="${c||""}">${t}</th>`).join("");
+$("hd").onclick=e=>{const th=e.target.closest("th");if(!th||th.dataset.k==="rng")return;const k=th.dataset.k;sortDir=k===sortKey?-sortDir:(k==="sym"||k==="name"?1:-1);sortKey=k;draw()};
+$("q").oninput=draw;
+async function load(){
+  const m=MARKETS[mkt];$("ttl").textContent="Screener · "+m.name;document.title=m.name+" screener – TickerPulse";
+  for(const b of $("tabs").children)b.classList.toggle("on",b.dataset.m===mkt);
+  $("bd").innerHTML='<tr><td class="msg" colspan="9">Loading…</td></tr>';
+  const syms=m.list.map(s=>s+m.suffix),out=[];
+  try{
+    for(let i=0;i<syms.length;i+=40){
+      const u="https://query1.finance.yahoo.com/v7/finance/quote?symbols="+syms.slice(i,i+40).join(",")+"&fields=symbol,shortName,longName,regularMarketPrice,regularMarketChangePercent,marketCap,trailingPE,regularMarketVolume,currency,fiftyTwoWeekHigh,fiftyTwoWeekLow,dividendYield";
+      const j=await (await fetch(API+"?u="+encodeURIComponent(u))).json();
+      out.push(...((j.quoteResponse&&j.quoteResponse.result)||[]));
+    }
+  }catch(e){}
+  rows=out.filter(q=>q.regularMarketPrice!=null).map(q=>({
+    sym:q.symbol.replace(m.suffix,""),name:q.longName||q.shortName||"",price:q.regularMarketPrice,cur:q.currency||"",
+    chg:q.regularMarketChangePercent,cap:q.marketCap,pe:q.trailingPE,div:q.dividendYield,vol:q.regularMarketVolume,
+    lo:q.fiftyTwoWeekLow,hi:q.fiftyTwoWeekHigh}));
+  draw();
+}
+function draw(){
+  const f=$("q").value.trim().toLowerCase();
+  const r=rows.filter(x=>!f||x.sym.toLowerCase().includes(f)||x.name.toLowerCase().includes(f))
+    .sort((a,b)=>{const x=a[sortKey],y=b[sortKey];if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*sortDir});
+  for(const th of $("hd").children)th.textContent=COLS.find(c=>c[0]===th.dataset.k)[1]+(th.dataset.k===sortKey?(sortDir>0?" ▲":" ▼"):"");
+  if(!r.length){$("bd").innerHTML=`<tr><td class="msg" colspan="9">${rows.length?"No match":"Data not available right now"}</td></tr>`;return}
+  $("bd").innerHTML=r.map(x=>{
+    const p=x.hi>x.lo?Math.max(0,Math.min(1,(x.price-x.lo)/(x.hi-x.lo))):null;
+    return `<tr data-s="${x.sym}"><td class="l sym">${x.sym}</td><td class="l nm" title="${x.name.replace(/"/g,"&quot;")}">${x.name}</td>
+      <td>${num(x.price)} <small style="color:#6b7385">${x.cur}</small></td>
+      <td class="${x.chg>0?"up":x.chg<0?"dn":""}">${x.chg==null?"–":(x.chg>0?"+":"")+num(x.chg)+"%"}</td>
+      <td>${big(x.cap)}</td><td>${x.pe?num(x.pe,1):"–"}</td><td>${x.div?num(x.div):"–"}</td><td>${big(x.vol)}</td>
+      <td>${p==null?"–":`<span class="bar" title="${num(x.lo)} – ${num(x.hi)}"><i style="left:calc(${(p*100).toFixed(1)}% - 1px)"></i></span>`}</td></tr>`}).join("");
+}
+$("bd").onclick=e=>{
+  const tr=e.target.closest("tr[data-s]");if(!tr)return;
+  const sym=MARKETS[mkt].tv+":"+tr.dataset.s.replace(/-/g,"_");
+  if(window.parent!==window)window.parent.postMessage({tp:"chart",symbol:sym},location.origin);
+  else window.open("https://www.tradingview.com/chart/?symbol="+encodeURIComponent(sym),"_blank");
+};
+const fixTop=()=>document.documentElement.style.setProperty("--th",document.querySelector(".top").offsetHeight+"px");
+new ResizeObserver(fixTop).observe(document.querySelector(".top"));fixTop();
+load();
+</script>
+</body>
+</html>
