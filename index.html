@@ -121,8 +121,12 @@ a.chip:hover{border-color:var(--teal);color:var(--ink)}
 .gmtxt small{font-size:clamp(9.5px,.68vw,12px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e2b04a}
 .gmtxt strong{font:800 clamp(17px,1.45vw,26px)/1.05 "Plus Jakarta Sans",Inter,sans-serif;color:#f3eee2}
 .gmtxt em{font-style:normal;font-size:clamp(12px,.9vw,15.5px);line-height:1.3;color:#d9dde6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gmtxt .soon{display:inline-block;vertical-align:middle;margin-left:6px;font:700 clamp(9.5px,.62vw,11.5px)/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1408;background:#e2b04a;padding:4px 7px;border-radius:999px}
-@media(max-width:700px){.tgrid .gmcard{flex-direction:column;gap:8px;text-align:center;padding:12px 10px}.tgrid .gmcard .gmshield{height:76px}.gmtxt{align-items:center}.gmtxt small{font-size:9.5px;letter-spacing:.08em}.gmtxt strong{font-size:18px}.gmtxt .soon{display:block;width:max-content;margin:5px auto 0}.gmtxt em{font-size:12.5px;-webkit-line-clamp:3}}
+.tgrid .gmcard{position:relative}
+.gmcard .soon{position:absolute;top:8px;right:8px;font:700 clamp(8.5px,.55vw,10px)/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1408;background:#e2b04a;padding:3px 6px;border-radius:999px}
+.gmstat{font-weight:700;font-size:clamp(12.5px,.95vw,16px);color:#e2b04a;letter-spacing:.01em}
+.gmstat b{font-weight:800}
+.gmstat i{font-style:normal;font-weight:800;color:#e2b04a}
+@media(max-width:700px){.tgrid .gmcard{flex-direction:column;gap:8px;text-align:center;padding:12px 10px}.tgrid .gmcard .gmshield{height:76px}.gmtxt{align-items:center}.gmstat{font-size:13px}.gmtxt strong{font-size:18px}.gmtxt em{font-size:12.5px;-webkit-line-clamp:3}}
 .tgrid .tsh figcaption{bottom:auto;top:8px}
 .wide{grid-column:span 2}
 .k1{background:light-dark(#eef3f8,#121a25)}
@@ -382,7 +386,7 @@ window.IC_S=S;
  const top=bn.getBoundingClientRect().top-h.getBoundingClientRect().top;document.documentElement.style.setProperty('--heroTop',Math.round(top)+'px')};
  addEventListener('resize',fit);addEventListener('load',fit);requestAnimationFrame(fit);setTimeout(fit,50)}
 const B=S.slice();{const g=B.findIndex(c=>c.id==='games'),t=B.findIndex(c=>c.id==='tips');[B[g],B[t]]=[B[t],B[g]]}
-const TRADE_ART=`<span class="tgrid"><img class="tchart" src="img/ctrader-chart2.jpg" alt="Trading chart with indicators"><figure class="tgm"><span class="gmcard"><img class="gmshield" src="img/gm-shield.jpg" alt=""><span class="gmtxt"><small>cTrader cBot · Gold (XAUUSD)</small><strong>Gold Momentum Pro <b class="soon">coming</b></strong><em>17½ years of backtest, 2009–2026, against simply holding gold</em></span></span></figure><figure class="tsh"><img src="img/steadyhand-panel.jpg" alt="Steady Hand Panel"><figcaption>Steady Hand <b>coming</b></figcaption></figure></span>`;
+const TRADE_ART=`<span class="tgrid"><img class="tchart" src="img/ctrader-chart2.jpg" alt="Trading chart with indicators"><figure class="tgm"><span class="gmcard"><b class="soon">coming</b><img class="gmshield" src="img/gm-shield.jpg" alt=""><span class="gmtxt"><strong>Gold Momentum Pro</strong><span class="gmstat">2026: <b>+34.5%</b> vs gold <i>−15.0%</i></span><em>17½ years of backtest, 2009–2026, against simply holding gold</em></span></span></figure><figure class="tsh"><img src="img/steadyhand-panel.jpg" alt="Steady Hand Panel"><figcaption>Steady Hand <b>coming</b></figcaption></figure></span>`;
 document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.id==='trading'?TRADE_ART:c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
 const order=['trading','software','android','games','extensions','smarthome','tips']; // same order as the Index panel
 const pickHtml=c=>{const L=c.slides||(c.id==='games'&&c.g?c.g.map(u=>[u,'']):null);if(!L)return '';
