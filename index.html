@@ -106,6 +106,15 @@ a.chip:hover{border-color:var(--teal);color:var(--ink)}
 .gal .natural{aspect-ratio:auto;max-width:1000px;justify-self:center;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
 .st{align-self:flex-start;margin-bottom:12px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.75);color:#0b1220}
 .big{grid-column:span 2;grid-row:span 2}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;width:100%;height:100%;min-height:300px;padding-bottom:16px}
+.tgrid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 10px 26px -14px rgba(0,0,0,.55)}
+.tgrid .tchart{grid-column:1;grid-row:1;object-position:right center}
+.tgrid figure{margin:0;position:relative;min-height:0}
+.tgrid .tgm{grid-column:1;grid-row:2}
+.tgrid .tsh{grid-column:2;grid-row:1/3}
+.tgrid .tsh img{object-position:top}
+.tgrid figcaption{position:absolute;left:8px;bottom:8px;right:8px;width:max-content;max-width:calc(100% - 16px);font-size:11.5px;font-weight:700;color:#fff;background:rgba(5,8,15,.72);backdrop-filter:blur(4px);padding:4px 9px;border-radius:12px;line-height:1.25}
+.tgrid figcaption b{color:var(--sun);font-weight:700}
 .wide{grid-column:span 2}
 .k1{background:light-dark(#eef3f8,#121a25)}
 .k2{background:var(--t2)}
@@ -186,6 +195,11 @@ body.tp-on .what{font-size:14px}
 .tile .art svg{height:100%;width:100%;max-height:100%}
 .shot,.shot.wide{height:100%;min-height:0;max-height:100%}
 .big .shot{min-height:0;height:100%;margin-bottom:14px}
+.tgrid{min-height:0}
+.tile.wide:not(.photo){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding-bottom:0}
+.tile.wide:not(.photo)>.st,.tile.wide:not(.photo)>h3,.tile.wide:not(.photo)>p{grid-column:1}
+.tile.wide:not(.photo)>.art{grid-column:2;grid-row:1/4;padding-top:0;align-items:flex-end}
+.tile.wide:not(.photo) .shot.wide{width:100%;height:calc(100% - 14px);margin-top:14px;border-radius:12px 12px 0 0}
 }
 @media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-row:span 1}.hero .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.sec .wrap,.cbox{grid-template-columns:minmax(0,1fr)}nav ul{margin-left:0;order:3;width:100%}nav .btn.main{margin-left:auto}}
@@ -328,7 +342,7 @@ games:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="300" cy="62
 tips:()=>`<svg viewBox="0 0 400 150" aria-hidden="true"><path d="M20 130H380" stroke="#9ce6cf"/><path d="M20 95H380M20 60H380" stroke="#9ce6cf" stroke-dasharray="3 5"/><path id="lp" d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30" fill="none" stroke="#00a19a" stroke-width="3" stroke-linejoin="round"/><path d="M20 120 L70 112 L110 118 L150 96 L190 100 L230 76 L270 82 L310 54 L350 46 L372 30 V130 H20Z" fill="#00a19a" opacity=".12"/><circle cx="372" cy="30" r="6" fill="#00a19a"/><circle cx="372" cy="30" r="12" fill="#00a19a" opacity=".2"/></svg>`
 };
 const S=[
-{id:'trading',t:'Trading robots for cTrader and MT5',short:'Trading robots & indicators',lede:'cBots and indicators for cTrader and MT5.',k:'k1',sz:'big',shot:'img/ctrader-chart2.jpg',g:['img/ctrader-chart2.jpg'],st:'Steady Hand coming',col:'#4fe3c1',pair:1,deco:1,items:[
+{id:'trading',t:'Trading robots for cTrader and MT5',short:'Trading robots & indicators',lede:'cBots and indicators for cTrader and MT5.',k:'k1',sz:'big',shot:'img/ctrader-chart2.jpg',g:['img/ctrader-chart2.jpg'],st:'Steady Hand &amp; Gold Momentum coming',col:'#4fe3c1',pair:1,deco:1,items:[
  {n:'Indicators',s:'Coming soon',d:'Chart tools for cTrader: VWAP with sessions and σ bands, visible range volume profile, trend strength panels and more.',f:['VWAP and anchored VWAP','Volume profile with POC and value area','Trend strength and squeeze panels']},
  {n:'Steady Hand Panel',side:'img/steadyhand-panel.jpg',pics:['img/steadyhand-thumb.jpg'],s:'In cTrader Store review',live:1,a:'https://youtu.be/8C4Hh1IFejw',al:'Watch the demo',an:'cTrader plugin · $29 one-time · coming to the cTrader Store',d:'A side panel for manual traders who want speed without losing control. See your stop loss and take profit in money before you click, while safety rules work in the background.',f:['Risk shown in money, per trade and for all trades','Scalper, Day trader and Swing trader styles in one click','Margin lock, daily stop and trend checks','Close all and cancel all with a second-click safety','Dark and light themes that follow cTrader']},
  {n:'Gold Momentum Pro',side:'img/gm-cover.jpg',pics:['img/gm-status.jpg','img/gm-headline.jpg','img/gm-growth.jpg','img/gm-risk.jpg','img/gm-riskgrowth.jpg','img/gm-how.jpg','img/gm-proof.jpg'],s:'In cTrader Store review',live:1,d:'A long-term gold (XAUUSD) robot for cTrader and MT5. It waits for the right conditions, long or short, and stays out the rest of the time. One trade at a time, a fixed % risk and a real stop on every trade.',f:['2026 so far (1 Jan–16 Dec): +34.5% while gold fell 15.0%, biggest drop 12.3%','17½-year cTrader backtest (2009–2026): 14.1% a year at 1% risk, biggest drop 19.2%','Holding gold, same period: 8.4% a year, biggest drop 45.2%','No martingale, no grid, no averaging down','One setting: your risk per trade','Backtest results, not live trading. Past results do not promise future returns.']}
@@ -359,7 +373,8 @@ window.IC_S=S;
  const top=bn.getBoundingClientRect().top-h.getBoundingClientRect().top;document.documentElement.style.setProperty('--heroTop',Math.round(top)+'px')};
  addEventListener('resize',fit);addEventListener('load',fit);requestAnimationFrame(fit);setTimeout(fit,50)}
 const B=S.slice();{const g=B.findIndex(c=>c.id==='games'),t=B.findIndex(c=>c.id==='tips');[B[g],B[t]]=[B[t],B[g]]}
-document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
+const TRADE_ART=`<span class="tgrid"><img class="tchart" src="img/ctrader-chart2.jpg" alt="Trading chart with indicators"><figure class="tgm"><img src="img/gm-cover.jpg" alt="Gold Momentum Pro"><figcaption>Gold Momentum Pro <b>coming</b></figcaption></figure><figure class="tsh"><img src="img/steadyhand-panel.jpg" alt="Steady Hand Panel"><figcaption>Steady Hand <b>coming</b></figcaption></figure></span>`;
+document.getElementById('bento').innerHTML=B.map(c=>`<a class="tile ${c.k} ${c.sz}${c.img?' photo':''}" href="#${c.id}"><span class="st">${c.st}</span><h3>${c.short}</h3><p>${c.lede}</p>${c.img?`<img class="bg" src="${c.img}" alt="">`:`<span class="art">${c.id==='trading'?TRADE_ART:c.shot?`<img class="shot${c.sz==='wide'?' wide':''}" src="${c.shot}" alt="${c.short} screenshot">`:A[c.id]()}</span>`}</a>`).join('');
 const order=['trading','software','android','games','extensions','smarthome','tips']; // same order as the Index panel
 const pickHtml=c=>{const L=c.slides||(c.id==='games'&&c.g?c.g.map(u=>[u,'']):null);if(!L)return '';
 return `<div class="pick" aria-label="${c.short} pictures"><img class="pbig" src="${L[0][0]}" alt="${L[0][1]||c.short+' picture 1'}"><p class="cap">${L[0][1]}</p><div class="thumbs">${L.map((x,i)=>`<button type="button" data-src="${x[0]}" data-cap="${x[1]}"${i?'':' aria-pressed="true"'} aria-label="Show picture ${i+1}"><img src="${x[0]}" alt="" loading="lazy"></button>`).join('')}</div></div>`};
