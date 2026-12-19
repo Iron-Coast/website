@@ -135,7 +135,7 @@ addEventListener("message",e=>{
 });
 const API="https://tickerpulse-proxy.tickerpulse-web.workers.dev";
 // Set to true once the Stripe key is stored on the Worker. Until then PRO shows "coming soon".
-const PRO_READY=false;
+const PRO_READY=true;
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 let me={pro:false};
 async function api(path,opt={}){
